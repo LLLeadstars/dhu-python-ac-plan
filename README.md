@@ -6,14 +6,13 @@
 
 ![课程 150611](https://img.shields.io/badge/Course-150611-075CBF)
 ![Python 3.9](https://img.shields.io/badge/Python-3.9-3776AB?logo=python&logoColor=white)
-[![正式版 v1.1](https://img.shields.io/badge/Release-v1.1-21855B)](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/tag/v1.1)
-[![审阅稿 v2.0](https://img.shields.io/badge/Review-v2.0-075CBF)](previews/PAP-2.0-review.pdf)
+[![正式版 v2.0](https://img.shields.io/badge/Release-v2.0-21855B)](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/tag/v2.0)
 
-**[阅读 v2.0 审阅稿（PDF）](previews/PAP-2.0-review.pdf)**　·　[下载 v1.1 正式版（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v1.1/PAP-Handouts-v1.1.pdf)　·　[历史版本](https://github.com/LLLeadstars/dhu-python-ac-plan/releases)　·　[反馈问题](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)
+**[下载 v2.0 正式版（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.0/PAP-Handouts-v2.0.pdf)**　·　[在线阅读](archive/v2.0/PAP-Handouts-v2.0.pdf)　·　[下载 v1.1（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v1.1/PAP-Handouts-v1.1.pdf)　·　[历史版本](https://github.com/LLLeadstars/dhu-python-ac-plan/releases)　·　[反馈问题](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)
 
 </div>
 
-## v2.0 审阅稿
+## v2.0 讲义预览
 
 全书共 69 页（含封面）。第 0–6 章按知识点编排，第 7、8 章分别讲程序填空和综合编程。练习答案集中在附录 A，点击题目旁的链接可以往返查看。
 
