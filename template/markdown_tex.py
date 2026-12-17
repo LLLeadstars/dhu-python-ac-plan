@@ -15,12 +15,15 @@ def escape(s, code=False):
 def inline(s):
     parts=[]
     pos=0
-    for m in re.finditer(r'`([^`]+)`|\*\*(.+?)\*\*',s):
+    pattern = r'`([^`]+)`|\*\*(.+?)\*\*|~~(.+?)~~'
+    for m in re.finditer(pattern,s):
         parts.append(escape(s[pos:m.start()]))
         if m[1]:
             parts.append(r'\inline{'+escape(m[1],True)+'}')
-        else:
+        elif m[2]:
             parts.append(r'\markit{'+inline(m[2])+'}')
+        else:
+            parts.append(r'\PAPStrike{'+inline(m[3])+'}')
         pos=m.end()
     return ''.join(parts)+escape(s[pos:])
 
@@ -72,7 +75,11 @@ def example(rows,lang):
         elif lang=='pycon':
             yield r'\o{'+output_line(s.removeprefix('    '))+'}'
         else:
-            yield r'\raw{'+(highlight(s) if lang in ('python','py') else escape(s,True))+'}'
+            body = highlight(s) if lang in ('python','py') else escape(s,True)
+            # Preserve indentation and literal operators in PDF readers supporting ActualText.
+            actual = s.expandtabs(4).encode('utf-16-be').hex()
+            yield (r'\raw{\special{pdf:literal direct /Span << /ActualText <FEFF'
+                   + actual + r'> >> BDC}' + body + r'\special{pdf:literal direct EMC}}')
     yield '}'
 
 def cells(row):
@@ -113,15 +120,30 @@ def table(rows,quoted):
 
 def blocks(rows,quoted=False):
     i=0
+    paragraph_prefix = ''
     while i<len(rows):
         s=rows[i].strip()
+        if s.startswith('# '):
+            paragraph_prefix = r'\hspace*{2em}' if s.startswith('# 后记') else ''
         i+=1
         if not s:
             continue
+        # Review notes occupy their own lines. Code fences are consumed verbatim below.
+        if re.match(r'^<!--\s*(?:REVIEW|TODO|DISCUSS)\b', s):
+            while '-->' not in s:
+                if i == len(rows):
+                    raise ValueError('审阅批注缺少结束标记 -->')
+                s = rows[i].strip()
+                i += 1
+            if s.split('-->', 1)[1].strip():
+                raise ValueError('审阅批注请单独成行')
+            continue
         if s=='<!-- compact -->':
             yield r'\parskip=0pt\sz{11.7}{18}'
+        elif s=='<!-- dense -->':
+            yield r'\parskip=0pt\sz{11}{16}\def\papPad{1mm}\def\papOuter{1mm}\def\papCodeSize{\sz{10}{13}}'
         elif s=='<!-- page -->':
-            yield r'\clearpage\parskip=2pt\sz{12}{19}'
+            yield r'\clearpage\papNormalCode\parskip=2pt\sz{12}{19}'
         elif s.startswith('```'):
             start=i
             while i<len(rows) and rows[i].strip()!='```':
@@ -159,6 +181,27 @@ def blocks(rows,quoted=False):
             while i<len(rows) and rows[i].strip().startswith('|'):
                 i+=1
             yield from table(rows[start:i],quoted)
+        elif s.startswith('!['):
+            pair = re.fullmatch(r'!\[([^\]]+)\]\(\.\./assets/([\w-]+\.png)\)\s+!\[([^\]]+)\]\(\.\./assets/([\w-]+\.png)\)', s)
+            if not pair:
+                raise ValueError('请在同一行放两张 assets/ 下的 PNG 图片，并填写图注')
+            yield r'\par\vskip2mm\noindent\hbox to\linewidth{%'
+            for i_pair, (caption, name) in enumerate(((pair[1], pair[2]), (pair[3], pair[4]))):
+                yield r'\vtop{\hbox to .49\linewidth{\hfil\XeTeXpicfile "assets/'+name+r'" width 66mm\hfil}%'
+                yield r'\vskip2mm\hbox to .49\linewidth{\hfil\sz{10}{14}\strut '+escape(caption)+r'\hfil}}%'
+                if i_pair == 0:
+                    yield r'\hfil%'
+            yield r'}\par\vskip2mm'
+        elif re.fullmatch(r'#### \d{4} 年 \d{1,2} 月', s):
+            yield r'\par\nobreak\vskip5mm\noindent\hfill{\sz{11}{17}' + s[5:] + r'}\par'
+        elif s in ('# 前言', '# 后记') or re.fullmatch(r'# 后记 v\d+\.\d+', s):
+            key = 'foreword' if s == '# 前言' else 'postscript'
+            if s.startswith('# 后记 v'):
+                key += '-' + s.split()[-1].replace('.', '-')
+            title = s[2:]
+            yield r'\PAPGroup{'+key+'}{'+title+r'}\papTitle{'+title+'}'
+        elif s.startswith('# 附录 A'):
+            yield r'\PAPGroup{app-a}{附录 A　答案与解析}\papTitle{附录 A　答案与解析}'
         elif s.startswith('# '):
             m=re.fullmatch(r'# Ch\.(\d+)\s+(.+)',s)
             if not m:
@@ -166,6 +209,9 @@ def blocks(rows,quoted=False):
             yield r'\setcounter{papchapter}{'+str(int(m[1])-1)+r'}\PAPChapter{'+escape(m[2])+'}'
         elif s.startswith('#### '):
             yield r'\kind{'+inline(s[5:])+'}'
+        elif re.match(r'^## A\.\d+　', s):
+            number, title = s[3:].split('　', 1)
+            yield r'\papIndex{app-'+number[2:]+'}{1}{0}{'+number+' '+escape(title)+r'}\head{'+number+'　'+escape(title)+'}'
         elif s.startswith(('## ','### ')):
             m=re.fullmatch(r'##+ (\d+(?:\.\d+){1,2})\s+(.+)',s)
             if not m:
@@ -182,7 +228,7 @@ def blocks(rows,quoted=False):
         elif quoted and s.count(', ')>20:
             yield r'{\mono\sz{10.5}{16}\raggedright\col{.51 .10 .88}'+inline(s)+r'\off\par}'
         else:
-            yield inline(s)+r'\par'
+            yield paragraph_prefix+inline(s)+r'\par'
 
 def render(text):
     return '\n'.join(blocks(text.splitlines()))+'\n'

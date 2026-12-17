@@ -10,13 +10,15 @@
 \def\PAPPage#1#2#3{\par\penalty-100\papIndex{#1}{1}{0}{#2 #3}\papTitle{#2\quad #3}}
 \def\head#1{\par\vskip2.5mm{\sz{14}{21}\bold\col{\accent}#1\off\par}\nobreak\vskip1mm}
 \def\qbg{.906 .95 .994}\long\def\quotept#1#2#3{\par\vskip2.5mm\setbox2=\vbox{\def\rowaccent{#1}\hsize=\dimexpr\linewidth-12mm\relax\vskip4mm{\bold\col{#1}#2\off\par}#3\par\vskip4mm}\hbox{\rlap{\col{\qbg}\vrule width\linewidth height\ht2 depth\dp2\off}\kern6mm\box2}\vskip2.5mm}
-\def\inline#1{\leavevmode\hbox{\setbox0=\hbox{\mono\kern1.6pt#1\kern1.6pt}\rlap{\lower2.7pt\vbox{\offinterlineskip\col{.924 .928 .94}\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\off}}\col{.875 0 .435}\box0\off}}\def\green{0 .52 .39}
+\def\inline#1{\leavevmode\hbox{\setbox0=\hbox{\mono\xeCJKsetup{CJKecglue={}}\kern1.6pt#1\kern1.6pt}\rlap{\lower2.7pt\vbox{\offinterlineskip\col{.924 .928 .94}\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\off}}\col{.875 0 .435}\box0\off}}\def\green{0 .52 .39}
 \def\p#1{\hbox to\hsize{\col{0 .415 1}>>>\off\ #1\hfil}}
 \def\o#1{\hbox{\kern2.4em\col{0 .465 .61}#1\off}}\def\pur{.49 .225 .98}\long\def\FillPoint#1#2{\begingroup\def\qbg{.969 .958 1}\quotept{\pur}{●\quad #1}{#2}\endgroup}
 
 \long\def\pair#1#2{\par\nointerlineskip\hbox to\linewidth{\vtop{\hsize=51mm\raggedright\sz{10.6}{17}\strut #1\par}\hfil\vtop{\hsize=111mm\sz{11.5}{18}\strut #2\strut\par}}\vskip1mm\linebar{.82 .87 .93}{.5pt}\vskip1mm}
 \def\noteLine#1{\hbox{\col{.31 .41 .55}#1\off}}
-\long\def\sample#1{\par\vskip2mm\begingroup\setbox2=\vbox{\hsize=\dimexpr\linewidth-12mm\relax\mono\sz{10.4}{14.4}\vskip2.5mm #1\vskip2.5mm}\hbox{\rlap{\lower\dp2\hbox{\dotfield{\dimexpr\ht2+\dp2\relax}}}\kern6mm\box2}\endgroup\vskip2mm}
+\def\papNormalCode{\def\papPad{2.5mm}\def\papOuter{2mm}\def\papCodeSize{\sz{10.4}{14.4}}}
+\papNormalCode
+\long\def\sample#1{\par\vskip\papOuter\begingroup\setbox2=\vbox{\hsize=\dimexpr\linewidth-12mm\relax\mono\xeCJKsetup{CJKecglue={}}\papCodeSize\vskip\papPad #1\vskip\papPad}\hbox{\rlap{\lower\dp2\hbox{\dotfield{\dimexpr\ht2+\dp2\relax}}}\kern6mm\box2}\endgroup\vskip\papOuter}
 \long\def\tipbox#1#2{\begingroup\def\qbg{.934 .978 .969}\quotept{\green}{#1}{\sz{11.5}{18}#2}\endgroup}
 
 

@@ -91,14 +91,18 @@ def watch(source,output,build,launch=True,stop=None):
         try:
             while stop is None or not stop.is_set():
                 files=[source,root/'main.tex',root/'preamble.tex',*sorted((root/'style').glob('*.tex'))]
-                stamp=tuple(p.stat().st_mtime_ns if p.exists() else None for p in files)
+                files.extend(sorted((source.parent.parent/'assets').glob('*.png')))
+                contents = source.name == 'PAP-Contents.md'
+                if contents:
+                    files.extend(sorted(source.parent.parent.glob('*/*.md')))
+                stamp=tuple((p, p.stat().st_mtime_ns if p.exists() else None) for p in files)
                 if last!=stamp:
                     last=stamp
                     time.sleep(.35)
                     state.update(status='正在编译…',error='')
                     try:
                         build(source,output)
-                        pages=images(output)
+                        pages=[] if contents else images(output)
                         assets={'book.pdf':('application/pdf',output.read_bytes())}
                         assets.update({'p'+str(i):('image/png',b) for i,b in enumerate(pages)})
                         state.update(version=state['version']+1,count=len(pages),

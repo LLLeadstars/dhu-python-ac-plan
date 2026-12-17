@@ -1,0 +1,26 @@
+% A4. Positions are in millimetres from the upper left of the sheet.
+\newcommand{\papCoverArt}{%
+  \setlength{\unitlength}{1mm}%
+  \put(0,-297){\col{0.018 0.205 0.535}\rule{210mm}{297mm}\off}%
+  \put(23,-23){\hbox to164mm{\col{\white}\bold\sz{12}{16}东华大学\hspace{4mm}{\ttfamily 150611}\hfil{\ttfamily PAP / 2.0}\off}}%
+  \put(23,-29){\col{.39 .69 1}\rule{164mm}{.35pt}\off}%
+  \put(22,-65){\col{\white}\bold\sz{55}{60}Python AC Plan\off}%
+  \put(23,-85){\col{\white}\bold\sz{26}{32}期末复习讲义\off}%
+  \put(23,-99){\col{.72 .89 1}\sz{15}{20}计算思维与人工智能（Python语言）\off}%
+  % Three folded prompt glyphs, drawn as vector paths with xdvipdfmx.
+  \put(0,-297){\special{pdf:content q
+    0.07 0.40 0.87 rg -65 484 m 66 484 l 235 339 l 104 339 l h f
+    0.04 0.32 0.74 rg 104 339 m 235 339 l 66 194 l -65 194 l h f
+    0.16 0.65 1 rg 128 484 m 259 484 l 428 339 l 297 339 l h f
+    0.05 0.48 0.96 rg 297 339 m 428 339 l 259 194 l 128 194 l h f
+    0.79 0.96 1 rg 321 484 m 452 484 l 621 339 l 490 339 l h f
+    0.37 0.82 1 rg 490 339 m 621 339 l 452 194 l 321 194 l h f Q}}%
+  \put(23,-260){\col{.39 .69 1}\rule{164mm}{.35pt}\off}%
+  \put(23,-273){\hbox to164mm{\col{\white}\ttfamily\sz{12}{15}LLLeadstars\hfil Python 3.9\off}}%
+}
+\newcommand{\PAPCover}{%
+  \pagenumbering{roman}\thispagestyle{empty}%
+  \pdfbookmark[0]{封面}{cover}%
+  \AddToHookNext{shipout/background}{\papCoverArt}%
+  \null\clearpage\pagenumbering{arabic}%
+}

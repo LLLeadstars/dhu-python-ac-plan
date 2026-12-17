@@ -33,18 +33,34 @@ def prepare_fonts(work):
 PROJECT = ROOT.parent
 TMP = PROJECT/'tmp'
 SOURCE = PROJECT/'chapters/ch01/PAP-Ch1.md'
+COVER = ROOT/'style/cover.tex'
 OUTPUT = PROJECT/'previews'/'PAP-Ch1-v5.pdf'
 
-def compile_pdf(work, source):
-    if source is None:
+def compile_pdf(work, source, book=False):
+    if source == COVER:
+        content = r'\input{style/cover}\PAPCover'
+        title = '封面'
+    elif source is None:
         for name in ('opening.tex', 'types.tex'):
             shutil.copyfile(ROOT/name, work/name)
         content = r'\input{opening}\input{types}'
         title = 'Blue Bold'
     else:
         text = source.read_text(encoding='utf-8-sig')
-        content = render(text)
+        book = book or source.name == "PAP-Contents.md"
+        if book:
+            from book import book_tex
+            content = book_tex(source)
+        else:
+            content = render(text)
+        assets = source.parent.parent/'assets'
+        if assets.is_dir():
+            (work/'assets').mkdir()
+            for image in assets.glob('*.png'):
+                shutil.copyfile(image, work/'assets'/image.name)
         title = text.splitlines()[0].removeprefix('# ')
+        if book:
+            title = 'Python AC Plan 2.0 · 正文审阅稿'
     (work/'chapter.tex').write_text(content, encoding='utf8')
     prepare_fonts(work)
     from markdown_tex import escape
@@ -79,13 +95,13 @@ def compile_pdf(work, source):
     if issues:
         raise ValueError('\n'.join(issues))
 
-def build(source,output):
+def build(source,output,book=False):
     if output.suffix.lower()!='.pdf' or (source is not None and source.resolve()==output.resolve()):
         raise ValueError('请指定独立的 .pdf 输出文件')
     TMP.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=TMP, prefix='pap-') as folder:
         work=Path(folder)
-        compile_pdf(work,source)
+        compile_pdf(work,source,book)
         output.parent.mkdir(parents=True,exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=TMP,delete=False) as f:
             stage=Path(f.name)
@@ -101,24 +117,41 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description='PAP Markdown → PDF')
     parser.add_argument('output',nargs='?',type=Path)
     group=parser.add_mutually_exclusive_group()
+    group.add_argument('--cover',action='store_true',help='单独编译封面')
+    group.add_argument('--book',action='store_true',help='编译正文合稿及附录 A')
     group.add_argument('--source',type=Path,default=SOURCE)
     group.add_argument('--sample',action='store_true',help='编译模板试样')
     parser.add_argument('--watch',action='store_true',help='保存时重编译并刷新本地预览')
     parser.add_argument('--no-browser',action='store_true')
     args=parser.parse_args()
+    # preview.cmd passes only a filename. Resolve it before locating ../assets.
+    args.source = args.source.resolve()
+    if args.cover:
+        if args.watch:
+            parser.error('--cover 仅用于单独编译封面')
+        args.source = COVER
+        args.output = args.output or PROJECT/'previews'/'PAP-Cover.pdf'
+    if args.book:
+        if args.watch:
+            parser.error('--book 仅用于合稿，请用 --source 预览单章')
+        from contents import CONTENTS
+        args.source = CONTENTS
+        args.output = args.output or PROJECT/'previews'/'PAP-2.0-review.pdf'
     if args.sample:
         if args.watch:
             parser.error('--sample 与 --watch 请分开使用')
         args.source = None
         args.output = args.output or TMP/'sample.pdf'
+    if args.source is not None and args.source.name == 'PAP-Contents.md':
+        args.output = args.output or PROJECT/'previews'/'PAP-2.0-review.pdf'
     if args.output is None:
-        args.output = OUTPUT if args.source.resolve()==SOURCE.resolve() else PROJECT/'previews'/(args.source.stem+'.pdf')
+        args.output = OUTPUT if args.source==SOURCE.resolve() else PROJECT/'previews'/(args.source.stem+'.pdf')
     try:
         if args.watch:
             from preview import watch
             watch(args.source,args.output,build,not args.no_browser)
         else:
-            build(args.source,args.output)
+            build(args.source,args.output,book=args.book)
     except KeyboardInterrupt:
         pass
     except (OSError,RuntimeError,ValueError) as e:

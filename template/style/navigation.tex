@@ -2,22 +2,30 @@
 \makeatletter
 \def\papRunning{Python AC Plan}
 \def\ps@pap{%
- \def\@oddhead{\vbox{\hbox to\textwidth{\mono\col{\accent}\strap\hfil\papRunning\off}\vskip2mm\col{\accent}\hrule height .7pt\off}}%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\mono\col{\accent}\strap\hfil\raisebox{0pt}[9pt][3pt]{\papRunning}\off}\vskip2mm\col{\accent}\hrule height .7pt\off}}%
  \def\@oddfoot{\mono\col{\accent}PAP\hfil\thepage\off}%
  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \pagestyle{pap}
 \newcommand{\PAPContents}{\clearpage\gdef\papRunning{Contents}\pdfbookmark[0]{目录}{contents}
  \papTitle{目录}
- 点击带箭头的条目可直达知识点。阅读中可用 PDF 书签返回目录。\par\vskip2mm
+ 点击条目可跳转\quad \papChoice\ 选择题考点\quad \papFill\ 程序填空题考点\par\vskip2mm
  {\sz{10.5}{15}\@starttoc{toc}}\clearpage}
 \makeatother
 \newcommand{\papTitle}[1]{{\centering\sz{22}{30}#1\par}\vskip5mm}
-\newcommand{\papRow}[3]{\noindent\hyperlink{pap-#1}{\hbox to\linewidth{\kern#2mm{\sz{10.5}{14}\strut #3}\hfil{\mono\col{\accent}\pageref*{pap:#1}\quad →\off}}}\par}
+\newcommand{\papChoice}{\enspace{\col{\accent}△\off}}
+\newcommand{\papFill}{\enspace{\col{\pur}●\off}}
+\newcommand{\papMarks}[1]{\ifcsname papmark-#1\endcsname\csname papmark-#1\endcsname\fi}
+\newcommand{\papName}[2]{\ifcsname papname-#1\endcsname\csname papname-#1\endcsname\else#2\fi}
+\newcommand{\papGroupRow}[2]{\groupname{\noindent\hyperlink{pap-#1}{\hbox to\linewidth{\papName{#1}{#2}\papMarks{#1}\hfil{\mono\pageref*{pap:#1}\quad →}}}}}
+\newcommand{\papRow}[3]{\noindent\hyperlink{pap-#1}{\hbox to\linewidth{\kern#2mm{\sz{10.5}{14}\strut \papName{#1}{#3}\papMarks{#1}}\hfil{\mono\col{\accent}\pageref*{pap:#1}\quad →\off}}}\par}
 \newcommand{\papTarget}[1]{\hypertarget{pap-#1}{}\label{pap:#1}}
+\newcommand{\papQuestion}[2]{\hbox to\hsize{\papTarget{q-#1}#2\hfil\act{a-#1}{题解}}}
+\newcommand{\papChef}{\noindent\papTarget{q-chef}\act{a-chef}{题解}\par}
+\newcommand{\papAnswer}[2]{\kind{\papTarget{a-#1}#2\hfill\act{q-#1}{返回题目}}\vskip2mm\nobreak}
 \newcommand{\papIndex}[4]{\papTarget{#1}\pdfbookmark[#2]{#4}{outline-#1}%
  \addtocontents{toc}{\protect\papRow{#1}{#3}{#4}}}
-\newcommand{\PAPGroup}[2]{\clearpage\gdef\papRunning{#2}\pdfbookmark[0]{#2}{group-#1}%
- \addtocontents{toc}{\protect\groupname{#2}}}
+\newcommand{\PAPGroup}[2]{\clearpage\gdef\papRunning{#2}\papTarget{#1}\pdfbookmark[0]{#2}{group-#1}%
+ \addtocontents{toc}{\protect\papGroupRow{#1}{#2}}}
 \newcommand{\PAPPage}[3]{\clearpage\papIndex{#1}{1}{0}{#2 #3}\papTitle{#2\quad #3}}
 \newcounter{papchapter}
 \newcounter{papsec}[papchapter]

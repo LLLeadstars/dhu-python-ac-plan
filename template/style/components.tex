@@ -36,3 +36,6 @@
 % 碎碎念：沿用正文大小，局部切换至思源宋体。
 \newcommand{\PAPAside}[1]{\par\begingroup\rmfamily\mdseries\upshape
   \noindent#1\par\endgroup}
+\newcommand{\PAPStrike}[1]{\leavevmode\begingroup
+  \setbox0=\hbox{#1}\hbox{\rlap{\raisebox{.36em}[0pt][0pt]{\rule{\wd0}{.045em}}}\box0}%
+  \endgroup}
