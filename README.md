@@ -1,112 +1,58 @@
+<div align="center">
+
 # Python AC Plan（PAP）
 
-写给正在复习东华大学『150611 计算思维与人工智能（Python语言）』的同学们。
+**东华大学《计算思维与人工智能（Python语言）》期末复习讲义**
 
-**v2.0 讲义预览** · 完整版还在准备中。现在就要复习的同学，可以先看 [v1.1 PDF（37 页）](archive/v1.1/PAP%20Handouts%20v1.1.pdf)。考试范围和题型请以本学期老师的通知为准。
+![课程 150611](https://img.shields.io/badge/Course-150611-075CBF)
+![Python 3.9](https://img.shields.io/badge/Python-3.9-3776AB?logo=python&logoColor=white)
+[![正式版 v1.1](https://img.shields.io/badge/Release-v1.1-21855B)](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/tag/v1.1)
+[![试读版 v2.0](https://img.shields.io/badge/Preview-v2.0-075CBF)](previews/PAP-2.0-preview.pdf)
 
-## 写在前面
+**[下载 v1.1 完整讲义（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v1.1/PAP-Handouts-v1.1.pdf)**　·　[试读 v2.0](previews/PAP-2.0-preview.pdf)　·　[历史版本](https://github.com/LLLeadstars/dhu-python-ac-plan/releases)　·　[反馈问题](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)
 
-每逢期末，想必总有同学会问「我现在开始学 Python 还来得及吗？」
+</div>
 
-这个问题着实有些难回答。毕竟我也不知道你说的「现在」，距离考试还有两个星期、两天，还是两个小时（
+## 版本与下载
 
-所以这次我想在讲义开头多写几页。时间紧，想先稳稳当当地过个及格线，哪些地方值得多花点工夫？平时的作业做起来还算顺手，想再往上冲一冲，又有哪些细节容易丢分？大家各取所需。
+| 版本                | 内容                     | 阅读入口                                                                                                                                                        |
+| ------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.1 · 2026 年 6 月 | 完整讲义，37 页          | [在线阅读](archive/v1.1/PAP%20Handouts%20v1.1.pdf) · [下载 PDF](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v1.1/PAP-Handouts-v1.1.pdf) |
+| v2.0 · 编写中       | 第零章、第一章，共 19 页 | [阅读试读版](previews/PAP-2.0-preview.pdf)                                                                                                                      |
 
+讲义以 Python 3.9 为教学环境。考试范围和题型请以本学期老师的通知为准。
 
-## v2.0 试读 · 程序填空
+## v2.0 讲义预览
 
-今天中午食堂卖出了若干份蛋炒饭。每行记录依次为菜名、单价和份数，中间用空格隔开。请补全程序，算算这几单一共收了多少钱。
+|                          [运算符与计算思维 · 第 2 页](previews/page-02.png)                          |                           [练习 · 第 19 页](previews/page-19.png)                            |
+| :--------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: |
+| [![用函数、方法和运算符计算 3 加 5，比较三种类型的加法](previews/page-02.png)](previews/page-02.png) | [![逐行执行列表操作，在表格中记录 a、b、c 的值](previews/page-19.png)](previews/page-19.png) |
 
-```python
-orders = ["蛋炒饭 8 2", "蛋炒饭 8 1", "蛋炒饭 8 3"]
-total = 0
-for order in orders:
-    name, price, count = order.split()
-    total += __________
-print(total)  # 48
-```
+### 章节导航
 
-单价乘以份数，`price * count`，下一题！
-
-……且慢。劳烦厨师长看一眼，第一轮循环里，`price` 的值是 `8` 还是 `'8'`？
-
-<details>
-<summary>想好了？点开对一下答案</summary>
-
-```python
-total += int(price) * int(count)
-```
-
-我们把空格上面那一行拆开来看看。
-
-```python
->>> order = "蛋炒饭 8 2"
->>> order.split()
-['蛋炒饭', '8', '2']
-```
-
-`split()` 负责把字符串切开。至于切出来的这几段里，哪段是菜名，哪段是单价，它可管不着。
-
-于是第一轮里，`price` 和 `count` 分别是 `'8'` 和 `'2'`。两个字符串直接相乘会报错。把它们都转成整数，这一单收了 16 元，接下来两单分别收了 8 元和 24 元，合计 48 元。
-
-**厨师长练习**　如果我只给 `count` 套上 `int()`，那么 `price * int(count)` 算出来是什么？再往下想一步，执行 `total += ...` 时又会发生什么？
-
-</details>
-
-做程序填空时，如果你已经知道这一空要算什么，写出来却总是报错，不妨往上翻一行，看看手头这几个变量此刻的值和类型。有时候就差这么一对引号。
-
-新版里，我还想带大家把这道题接着做下去。食堂一天卖出去几百份饭，总得把订单从文件里读进来吧？再给窗口的阿姨做个点一下就能结账的小程序呢？这就轮到文件读写和 GUI 上场了。
+| 章节 · Markdown 正文                                      | 主要内容                                         | 试读版页码 |
+| --------------------------------------------------------- | ------------------------------------------------ | ---------- |
+| [Ch.0 计算思维（与人工智能？）](chapters/ch00/PAP-Ch0.md) | 函数、方法与运算符，计算思维和人工智能概念辨析   | 1–3        |
+| [Ch.1 类型与变量](chapters/ch01/PAP-Ch1.md)               | 变量与对象、可变性、常见类型及其操作、厨师长练习 | 4–19       |
 
 ## 关于 PAP
 
-大一上学期，为了应付我自己的 Python 期末考试，我零零散散地记了些笔记。后来帮同学复习，又把这些知识点理了理。到了 2026 年 6 月，居然也就这么东拼西凑出了 37 页。我带着这份讲义和大家一起做了一次线下复习，之后也把它发到了校园频道。这便是 [PAP v1.1](archive/v1.1/)。
-
-讲义免费分享，欢迎转给一起复习的同学。如果你发现了什么错误，或者有哪一段翻来覆去读了几遍还是觉得「你在说啥」，欢迎[提个 Issue](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)，告诉我你卡住的地方。
-
-祝大家期末顺利，考个自己满意的分数！
-
-—— LLLeadstars
+大一上学期，为了准备自己的 Python 期末考试，我零零散散地记了些笔记。后来帮同学复习，又把这些知识点理了理。到了 2026 年 6 月，居然也就这么东拼西凑出了 37 页。我带着这份讲义和大家一起做了一次线下复习，之后也把它发到了校园频道。这便是 [PAP v1.1](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/tag/v1.1)。
 
 ## 编辑与预览
 
-<details>
-<summary>从 Markdown 生成 PDF</summary>
+每章维护一份 Markdown 正文，由 LaTeX 生成 PDF。只阅读讲义时，直接打开上方的 PDF 即可。
 
-每章只维护一份 Markdown 正文，例如 [第零章](chapters/ch00/PAP-Ch0.md) 和 [第一章](chapters/ch01/PAP-Ch1.md)。文件名用 PAP-ChN.md，章号 N 不补零。正式 PDF 存放在 [previews/](previews/)。
-
-Windows 下双击 所在章节的 preview.cmd，保留终端窗口。浏览器打开本机预览。保存 Markdown 后，等页面顶栏显示新的更新时间。按 Ctrl+C 停止。若浏览器未打开，复制终端中的本机链接。预览遇到错误会保留上次成功的版本，修改后再次保存即可。
-
-在仓库根目录也可以运行以下命令。
+准备好[构建环境](template/README.md#环境)后，在仓库根目录运行以下命令即可预览第一章。Windows 下也可以双击对应章节的 `preview.cmd`。
 
 ```powershell
-# 持续预览
 python template/build.py --watch
-# 编译第零章
-python template/build.py --source chapters/ch00/PAP-Ch0.md
-# 编译第一章
-python template/build.py
-# 草稿输出到单独路径
-python template/build.py tmp/draft.pdf --watch --no-browser
 ```
 
-省略 --source 时默认更新 [第一章 PDF](previews/PAP-Ch1-v5.pdf)。若文件被其他阅读器锁定，关闭该文件后再保存。预览只监听 127.0.0.1，程序只读取代码示例并排版。首次编译和转图需要等待。
+[查看其他章节的编译命令、正文写法和常见问题](template/README.md)
 
-## 正文写法
+## 勘误与反馈
 
-- 章标题用 `# Ch.1 类型与变量`，节和知识点分别用 `## 1.2 常见类型`、`### 1.2.1 数值类型`。编号由作者填写。四级标题显示为蓝色段落标题。
-- 常用语法包括双星号加粗、反引号行内代码、引用、表格和围栏代码。每段写一行，段间留空行。代码语言用 pycon、python 或 text。pycon 输入以 `>>> ` 开头，输出前留四格。
-- 引用首行用 `> **△ 标题**` 标注选择题，用 `> **● 标题**` 标注填空题。普通加粗标题对应提示框。引用内每行包括空行均加引用标记。
-- 表格保留首尾竖线和分隔行。两列表头“类型 / 重点内容”使用速览样式，其余两列用方法表。四列用于练习状态表。集合并集符号可写成 `\|`。
-- `<!-- page -->` 手动换页，`<!-- compact -->` 缩小段距至下一次手动换页。大幅增删后检查孤行和分页。代码块和提示框整体排版，过长时拆成两块。
+讲义免费分享，欢迎转给一起复习的同学。发现错误或有读不懂的地方，欢迎[提交 Issue](https://github.com/LLLeadstars/dhu-python-ac-plan/issues/new)，附上讲义版本、页码和相关原文，方便我定位。
 
-转换器支持本章用到的 Markdown 子集。图片、复杂嵌套列表和任意 HTML 尚未实现。样式在 template/style/，临时 chapter.tex 随编译目录自动清理。
-
-## 环境
-
-Python 3.9+ 标准库，Tectonic 或 XeLaTeX。pdftoppm 可用时按页刷新，否则嵌入 PDF。字体见 [模板说明](template/README.md)，可通过 PAP_FONTS 指定路径。Tectonic 首次使用通常需要联网下载宏包。本机已有的 tmp/tectonic-cache 会被优先用于离线构建，可设置 PAP_OFFLINE=0 允许补充缓存。
-
-短句和题记可用碎碎念块，首行写 `> [!aside]`，下一行写 `> 正文`。详见[模板说明](template/README.md)。
-
-构建会自动创建 tmp/，中间文件随编译结束清理。清理临时文件时建议保留 tmp/tectonic-cache/，离线编译需要其中的 TeX 资源。
-
-</details>
+祝大家期末顺利，考个自己满意的分数！
