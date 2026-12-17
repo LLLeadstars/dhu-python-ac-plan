@@ -1,0 +1,87 @@
+\setcounter{papchapter}{0}
+\PAPChapter{类型与变量}
+\setcounter{papsec}{-1}
+我们刚刚提到了\markit{类型}这个概念，这同样是非常重要的基础思想，在这一章中，我们将介绍这样的思想，并且引入另一个同样重要的概念\markit{变量}，最后介绍其与考试相关的内容。\par
+\PAPSection{type}{类型思想与变量}
+Python 是强类型动态语言。\par
+\vskip1mm
+\markit{强类型}：运算受类型约束。例如，\inline{"1" + 2} 会报 \inline{TypeError}。\par
+\markit{动态类型}：同一个变量名可以先后指向不同类型的对象。\par
+\vskip2mm
+\codepanel{87mm}{{\mono\sz{10}{17}\baselineskip=17pt
+\p{a = {\col{.465 .12 1}114514\off}\quad\col{.355 .445 .59}\#整数类型\off}
+\p{a = a + {\col{.465 .12 1}1\off}}
+\p{a}
+\o{114515}
+\vskip16pt
+\p{a = {\col{.465 .12 1}21.1\off}\quad\col{.355 .445 .59}\#浮点数类型\off}
+\p{a -= {\col{.465 .12 1}0.5\off}}
+\p{a}
+\o{20.6}
+\vskip16pt
+\p{a = {\col{0 .525 .245}"dhu"\off}\quad\col{.355 .445 .59}\#字符串类型\off}
+\p{a = {\col{0 .525 .245}"i love "\off} + a}
+\p{a}
+\o{'i love dhu'}}}
+\vskip2mm
+同样是变量 \inline{a}，它所指向的对象可以变，但每次参加运算时，对象的类型都是确定的。\par
+\vskip2mm
+生活化地，我们可以将数据对象看作厨房中\markit{贴了标签}、用于\markit{盛放食材}的桶。其中，\markit{标签}即为\markit{变量名}，有了标签，我们才可以准确地指明说的是哪个桶。\par
+特别地，我们注意到厨房中一些工具已经有了固定的名字，这时，为了方便和避免指代模糊，我们要遵循一定的命名规则，并且需要避开一些已固定的名称。比如为了让手下（即程序）知道我们在说什么，我们要避开 \inline{?@\#\$\%\textasciicircum{}\&} 这样的变量名。我们也最好不要让一个桶叫做\inline{垃圾桶}，否则手下无法根据你的命令确定你是不是真的要把食材丢掉。同样的，Python 中变量名也要遵循其命名规则。Python 为特定语法用途保留的名称叫作\markit{关键字}。\par
+\quotept{\accent}{△\quad 变量名规则 · 常考选择题}{\sz{11.5}{18}
+1. 一般用英文字母、数字、下划线组成变量名，\markit{空格也要避开}。（实际上，中文也可以参与组成变量名，但是我们一般不会这样做。）\par
+2. 首字符用字母或下划线。\par 3. 变量名区分大小写。\par 4. 避开 Python 关键字（Python 3.9 共 35 个）。\par
+\vskip1mm{\mono\sz{10.5}{16}\raggedright\col{.51 .10 .88}False, None, True, and, as, assert, async, await, break, class, continue, def, del, elif, else, except, finally, for, from, global, if, import, in, is, lambda, nonlocal, not, or, pass, raise, return, try, while, with, yield\off\par}\vskip1mm
+因为考试是机考，所以把所有的关键字背下来是愚蠢的。我们可以在 \inline{IDLE} 的 Shell 中依次输入 \inline{import keyword} 与 \inline{print(keyword.kwlist)} 来查看所有的关键字。不过，仍然建议记住一些常见的关键字，因为我们接下来将会一直和它们打交道。\par}
+\markit{盛放的食材}即为\markit{数据}。我们可以在不同的桶之间操作食材来达到特定的目的。一个重要的思想是，\markit{一个优秀的厨师长应该清楚地知道厨房每个桶中的食材状况，正如编写程序的你应该知道每个变量此刻的值}。鉴于我们还没讲到具体的操作及其结果，我们晚些再进行你的“厨师长”练习。\par
+食材有不同类型（菜，肉等），数据也有不同类型；不同的食材常有不同的特点和处理方式，而数据同样如此，接下来我们将会具体介绍 Python 中常用的类型。\par
+
+\PAPSection{classify}{类型分类}
+\PAPTopic{content}{根据内容分类}
+\linebar{\accent}{1pt}\vskip2mm
+\tabrow{\markit{一、数值类型}}{\inline{int}：integer 整数；\inline{float}：浮点数（小数）；\inline{complex}：复数\par \inline{bool}：布尔（真假），是 \inline{int} 的子类。\inline{True == 1}，\inline{False == 0}。}
+\tabrow{\markit{二、序列类型}}{\inline{str}：string 字符串；\inline{list}：列表；\inline{tuple}：元组}
+\tabrow{\markit{三、映射类型}}{\inline{dict}：dictionary 字典}
+\tabrow{\markit{四、集合类型}}{\inline{set}：集合}
+\vskip3mm
+\clearpage\PAPTopic{mutable}{根据在操作中的可变性分类}
+\markit{可变性}：对象创建后，其内容能否原地改变。\par
+以上是典型的不说人话的代表，还是让我们回到厨房来解释这个玄乎的概念吧！\par
+\kind{不可变类型}
+想象厨房里有这样一个场景：一个贴着 \inline{美味调味剂} 标签的桶，里面装着 \inline{盐}。现在你想让 \inline{美味调味剂} 变成 \inline{糖}。在现实世界中，你没法把盐直接变成糖，所以最合理的做法是：\markit{拿一个装好糖的新桶，然后把} \inline{美味调味剂} \markit{这个标签从旧桶上撕下来，贴到新桶上}。\par
+数值类型也是同样的道理。假设 \inline{鸡蛋篮} 记录的是鸡蛋的个数，原来有 \inline{3} 个，又放进去 \inline{2} 个。执行 \inline{鸡蛋篮 = 鸡蛋篮 + 2}，先算得 \inline{5}，再把 \inline{鸡蛋篮} 这个标签从 \inline{3} 移到 \inline{5} 上。\par
+这就是\markit{不可变}类型（\inline{int}、\inline{float}、\inline{complex}、\inline{bool}、\inline{str}、\inline{tuple}）的操作逻辑。上例中，变的是标签的位置，整数 \inline{3} 本身没变。\par
+\kind{可变类型}
+厨房里还有另一类桶，里面装的是\markit{复合食材}。比如一个叫 \inline{盘子} 的桶里放着一个 \inline{汉堡包}，而这个汉堡包是分层的：第一层是 \inline{面包片}，第二层是 \inline{生菜片}，等等。\par
+现在你想把汉堡包的第二层从 \inline{生菜片} 换成 \inline{牛肉饼}。你不需要换盘子，也不需要重做整个汉堡包，只需要\markit{直接修改汉堡包的第二层}即可：把 \inline{生菜片} 取出来，换上 \inline{牛肉饼}。整个过程结束后，\inline{盘子} 这个标签仍然贴在原来的桶上，只是桶里的汉堡包内容变了。\par
+这就是\markit{可变}类型（\inline{list}、\inline{dict}、\inline{set}）的操作逻辑。你可以直接修改对象内部的内容。\par
+\PAPSection{common}{常见类型}
+怎么样算是掌握了某类型的操作？\markit{声明}它，\markit{查询}与\markit{修改}它的相关数据。\par
+\vskip3mm
+考试中，一般会出现 \markit{2～4 道}与变量名、数据类型及其操作相关的选择题。考查方式大致可以分为两种。\par
+\vskip1mm
+1. \markit{概念}，如元组是否可变。\par
+2. \markit{操作}，如 \inline{[1, 2] * 2} 的结果是什么。\par
+特别地，\markit{字符串}是复习重点。\par
+\vskip5mm
+\clearpage\quotept{\accent}{△\quad 各类型数据的操作 · 必考选择题 * 2+}{\linewidth=\hsize\parskip=0pt\sz{11.5}{18}\vskip3mm
+\tabrow{数值}{算术运算、类型转换（\inline{int}, \inline{float}, \inline{complex}）、比较运算}
+\tabrow{字符串\kern4pt\raise.1ex\hbox{\sz{9}{11}★}}{索引、切片、\inline{in}、\inline{+}、\inline{*}、\inline{.upper()}、\inline{.lower()}、\inline{.strip()}、\inline{.split()}、\inline{.join()}、\inline{.replace()}、\inline{.find()}}
+\tabrow{列表}{索引、切片、\inline{in}、\inline{+}、\inline{*}、\inline{.append()}、\inline{.insert()}、\inline{.extend()}、\inline{.pop()}、\inline{.remove()}、\inline{del}、\inline{.sort()}、\inline{.reverse()}}
+\tabrow{元组}{不可变、索引、切片、\inline{in}、单元素逗号}
+\tabrow{字典}{\inline{d[key]}、\inline{.get()}、\inline{.keys()}、\inline{.values()}、\inline{.items()}、增删改、键必须可哈希}
+\tabrow{集合}{\inline{in}、\inline{.add()}、\inline{.remove()}/\inline{.discard()}、\inline{|}、\inline{\&}、\inline{-}、\inline{\textasciicircum{}}、去重}
+}上面这些操作，做程序填空题和编程题时也经常用到。\par
+\FillPoint{各类型数据的操作 · 必考填空题}{参考以上重点内容\par}\vskip2mm
+\setcounter{paptopic}{-1}
+\PAPTopic{manual}{RTFM}
+授人以鱼不如授人以渔，与其把所有的方法都教给你们并且展示详细的调用方式，不如让你们学会如何查询它们。\par
+\vskip2mm
+在 \inline{IDLE} 的 Shell 中输入：\par
+\vskip2mm
+\inline{dir(对象)} {\mono →} 列出可供查阅的属性和方法名；\par
+\inline{help(对象)} {\mono →} 查看对象的详细说明；\par
+{\leftskip=7mm 可以是类型 \inline{str}, \inline{list} 等，\par
+也可以是后面我们会提到的函数，如 \inline{input}, \inline{print};\par}
+\inline{help(对象.方法)} {\mono →} 查看该方法的详细说明。\par
+

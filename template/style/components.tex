@@ -1,0 +1,38 @@
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\def\ink{0.12 0.15 0.19}\def\white{1 1 1}
+\def\col#1{\special{color push rgb #1}}\def\off{\special{color pop}}
+\def\mono{\ttfamily\sz{10}{15}}
+\def\bold{\heavy\hei}
+\def\linebar#1#2{\par\nointerlineskip\hbox{\col{#1}\rule{\linewidth}{#2}\off}}
+\long\def\panel#1#2#3{\par\nointerlineskip\hbox to\linewidth{\rlap{\col{#1}\rule[-#2]{\linewidth}{#2}\off}\hfil\vtop to#2{\hsize=\dimexpr\linewidth-12mm\relax\hrule height0pt\vfil#3\par\vfil}\hfil}}
+\def\head#1{\par{\sz{15}{21}\bold\col{\accent}#1\off\par}\vskip 2mm}
+\def\strap{PYTHON AC PLAN\quad / \quad 2.0}
+
+\def\accent{0.10 0.33 0.54}\def\pur{0.38 0.23 0.59}\def\green{0.03 0.39 0.34}
+\def\dotrow{\hbox to\wd0{\cleaders\hbox to1.65pt{\hfil\rule{.8pt}{.8pt}\hfil}\hfill}}
+\def\inline#1{\leavevmode\hbox{\setbox0=\hbox{\mono\kern1.6pt#1\kern1.6pt}\rlap{\lower2.7pt\vbox{\offinterlineskip\col{.924 .928 .94}\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\off}}\col{0.51 0.16 0.36}\box0\off}}
+\long\def\quotept#1#2#3{\par\vskip3mm\hbox{\col{#1}\vrule width2pt\off\kern5mm\vbox{\hsize=154mm\sz{11}{17}\vskip1mm{\bold\col{#1}#2\off\par}\vskip1mm #3\par\vskip1mm}}\vskip2mm}
+\def\sub#1{\vskip2mm{\bold\sz{12}{18}#1\par}\vskip1mm}
+\def\p#1{\hbox to150mm{\col{\accent}>>>\off\ #1\hfil}}
+\def\o#1{\hbox{\kern2.4em\col{\green}#1\off}}
+\def\row#1#2#3#4{\hbox to\linewidth{\hbox to46mm{#1\hfil}\hbox to69mm{#2\hfil}\hbox to32mm{#3\hfil}#4\hfil}\vskip1.4mm}
+\def\entry#1#2#3#4{\row{\mono #1}{#2}{#3}{#4}}
+\def\starttable{\par\vskip3mm\linebar{\accent}{1pt}\vskip2mm\begingroup\sz{10.5}{15}{\bold\col{\accent}\row{写法}{操作}{返回值}{原地修改}\off}}
+\def\stopTable{\endgroup\linebar{\accent}{.5pt}\vskip3mm}
+
+
+
+\def\kw#1{\col{\pur}#1\off}
+\def\hilite{\rlap{\col{0.85 0.92 0.985}\rule[-4pt]{138mm}{16pt}\off}}
+\def\rr#1#2{\hbox to150mm{\hbox to10mm{\hfil\col{.35 .43 .51}\sz{9}{12}#1\off\kern3mm}\vrule height12pt depth4pt width.3pt\kern2mm #2\hfil}}
+\def\gap#1{\col{\pur}\underline{\hbox to22mm{\hfil【#1】\hfil}}\off}
+\def\shot#1#2{\vbox{\hbox to50mm{\hfil\XeTeXpicfile "figures/win#1.png" width 42mm\hfil}\vskip2mm\hbox to50mm{\hfil\sz{10}{15}#2\hfil}}}
+\def\outputline#1{\hbox to\hsize{\col{\green}#1\off\hfil}}
+\def\q#1#2{\vskip3mm{\bold\col{\accent}#1\off}\quad #2\par\vskip1mm}
+\def\snippet#1#2{\codepanel{#1mm}{{\mono\offinterlineskip #2}}}
+\long\def\para#1#2{\vskip4mm\head{#1}#2\par}
+\def\groupname#1{\vskip1mm{\bold\sz{13}{18}\col{\accent}#1\off\par}\vskip1mm\linebar{.73 .83 .92}{.5pt}\vskip1mm}
+
+% 碎碎念：沿用正文大小，局部切换至思源宋体。
+\newcommand{\PAPAside}[1]{\par\begingroup\rmfamily\mdseries\upshape
+  \noindent#1\par\endgroup}

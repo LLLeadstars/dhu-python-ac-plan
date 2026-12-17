@@ -66,3 +66,47 @@ total += int(price) * int(count)
 祝大家期末顺利，考个自己满意的分数！
 
 —— LLLeadstars
+
+## 编辑与预览
+
+<details>
+<summary>从 Markdown 生成 PDF</summary>
+
+每章只维护一份 Markdown 正文，例如 [第零章](chapters/ch00/PAP-Ch0.md) 和 [第一章](chapters/ch01/PAP-Ch1.md)。文件名用 PAP-ChN.md，章号 N 不补零。正式 PDF 存放在 [previews/](previews/)。
+
+Windows 下双击 所在章节的 preview.cmd，保留终端窗口。浏览器打开本机预览。保存 Markdown 后，等页面顶栏显示新的更新时间。按 Ctrl+C 停止。若浏览器未打开，复制终端中的本机链接。预览遇到错误会保留上次成功的版本，修改后再次保存即可。
+
+在仓库根目录也可以运行以下命令。
+
+```powershell
+# 持续预览
+python template/build.py --watch
+# 编译第零章
+python template/build.py --source chapters/ch00/PAP-Ch0.md
+# 编译第一章
+python template/build.py
+# 草稿输出到单独路径
+python template/build.py tmp/draft.pdf --watch --no-browser
+```
+
+省略 --source 时默认更新 [第一章 PDF](previews/PAP-Ch1-v5.pdf)。若文件被其他阅读器锁定，关闭该文件后再保存。预览只监听 127.0.0.1，程序只读取代码示例并排版。首次编译和转图需要等待。
+
+## 正文写法
+
+- 章标题用 `# Ch.1 类型与变量`，节和知识点分别用 `## 1.2 常见类型`、`### 1.2.1 数值类型`。编号由作者填写。四级标题显示为蓝色段落标题。
+- 常用语法包括双星号加粗、反引号行内代码、引用、表格和围栏代码。每段写一行，段间留空行。代码语言用 pycon、python 或 text。pycon 输入以 `>>> ` 开头，输出前留四格。
+- 引用首行用 `> **△ 标题**` 标注选择题，用 `> **● 标题**` 标注填空题。普通加粗标题对应提示框。引用内每行包括空行均加引用标记。
+- 表格保留首尾竖线和分隔行。两列表头“类型 / 重点内容”使用速览样式，其余两列用方法表。四列用于练习状态表。集合并集符号可写成 `\|`。
+- `<!-- page -->` 手动换页，`<!-- compact -->` 缩小段距至下一次手动换页。大幅增删后检查孤行和分页。代码块和提示框整体排版，过长时拆成两块。
+
+转换器支持本章用到的 Markdown 子集。图片、复杂嵌套列表和任意 HTML 尚未实现。样式在 template/style/，临时 chapter.tex 随编译目录自动清理。
+
+## 环境
+
+Python 3.9+ 标准库，Tectonic 或 XeLaTeX。pdftoppm 可用时按页刷新，否则嵌入 PDF。字体见 [模板说明](template/README.md)，可通过 PAP_FONTS 指定路径。Tectonic 首次使用通常需要联网下载宏包。本机已有的 tmp/tectonic-cache 会被优先用于离线构建，可设置 PAP_OFFLINE=0 允许补充缓存。
+
+短句和题记可用碎碎念块，首行写 `> [!aside]`，下一行写 `> 正文`。详见[模板说明](template/README.md)。
+
+构建会自动创建 tmp/，中间文件随编译结束清理。清理临时文件时建议保留 tmp/tectonic-cache/，离线编译需要其中的 TeX 资源。
+
+</details>

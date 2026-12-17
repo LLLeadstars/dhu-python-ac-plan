@@ -1,0 +1,37 @@
+% 标题与目录共用同一组参数。标签仅用英文、数字和短横线。
+\makeatletter
+\def\papRunning{Python AC Plan}
+\def\ps@pap{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\mono\col{\accent}\strap\hfil\papRunning\off}\vskip2mm\col{\accent}\hrule height .7pt\off}}%
+ \def\@oddfoot{\mono\col{\accent}PAP\hfil\thepage\off}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\pagestyle{pap}
+\newcommand{\PAPContents}{\clearpage\gdef\papRunning{Contents}\pdfbookmark[0]{目录}{contents}
+ \papTitle{目录}
+ 点击带箭头的条目可直达知识点。阅读中可用 PDF 书签返回目录。\par\vskip2mm
+ {\sz{10.5}{15}\@starttoc{toc}}\clearpage}
+\makeatother
+\newcommand{\papTitle}[1]{{\centering\sz{22}{30}#1\par}\vskip5mm}
+\newcommand{\papRow}[3]{\noindent\hyperlink{pap-#1}{\hbox to\linewidth{\kern#2mm{\sz{10.5}{14}\strut #3}\hfil{\mono\col{\accent}\pageref*{pap:#1}\quad →\off}}}\par}
+\newcommand{\papTarget}[1]{\hypertarget{pap-#1}{}\label{pap:#1}}
+\newcommand{\papIndex}[4]{\papTarget{#1}\pdfbookmark[#2]{#4}{outline-#1}%
+ \addtocontents{toc}{\protect\papRow{#1}{#3}{#4}}}
+\newcommand{\PAPGroup}[2]{\clearpage\gdef\papRunning{#2}\pdfbookmark[0]{#2}{group-#1}%
+ \addtocontents{toc}{\protect\groupname{#2}}}
+\newcommand{\PAPPage}[3]{\clearpage\papIndex{#1}{1}{0}{#2 #3}\papTitle{#2\quad #3}}
+\newcounter{papchapter}
+\newcounter{papsec}[papchapter]
+\newcounter{paptopic}[papsec]
+\setcounter{papchapter}{-1}
+\renewcommand{\thepapsec}{\arabic{papchapter}.\arabic{papsec}}
+\renewcommand{\thepaptopic}{\thepapsec.\arabic{paptopic}}
+\newcommand{\PAPChapter}[1]{\stepcounter{papchapter}\edef\papNext{\noexpand\PAPGroup{ch\arabic{papchapter}}{Ch.\arabic{papchapter} #1}}\papNext%
+ \par{\bold\sz{26}{34}\col{\accent}Ch.\arabic{papchapter}\off\hspace{.6em}\col{.08 .16 .28}#1\off\par}\nobreak\vskip4mm}
+\newcommand{\PAPSection}[2]{\stepcounter{papsec}\PAPPage{#1}{\thepapsec}{#2}}
+\newcommand{\PAPTopic}[3][]{\par\penalty-100\begingroup
+ \stepcounter{paptopic}\papTarget{#2}\pdfbookmark[2]{\thepaptopic\space #3}{outline-#2}%
+ \addtocontents{toc}{\protect\papRow{#2}{7}{\thepaptopic\space\protect\papSymbol{#1}#3}}%
+ \head{\thepaptopic\quad #3}\endgroup\nobreak}
+\newcommand{\papSymbol}[1]{\if\relax\detokenize{#1}\relax\else{\bold #1}\enspace\fi}
+\newcommand{\act}[2]{\hyperlink{pap-#1}{\hbox{\bold\sz{10}{14}\col{\accent}\underline{\strut #2 · 第 \pageref*{pap:#1} 页 →}\off}}}
+

@@ -1,0 +1,52 @@
+\def\rowaccent{\accent}
+\long\def\tabrow#1#2{\par\nointerlineskip\hbox to\linewidth{\vtop{\hsize=30mm\sz{11.5}{18}\strut\bold\col{\rowaccent} #1\off\par}\vtop{\hsize=\dimexpr\linewidth-30mm\relax\sz{11.5}{18}\raggedright\strut #2\strut\par}\hfil}\vskip1.3mm\linebar{.80 .86 .93}{.45pt}\vskip1.3mm}
+\def\kind#1{\par\vskip2mm{\bold\col{\accent}#1\off\par}\nobreak}
+
+\def\accent{0 .345 .755}
+\def\warm{.975 .355 0}
+\def\mono{\ttfamily\sz{10.6}{17}}
+\def\markit#1{{\bold\col{0 0 0}#1\off}}
+\def\papTitle#1{\par\vskip5.9mm{\sz{20}{26}\bold\col{\accent}\vrule width3pt height14pt depth1pt\off\kern8pt\col{\accent}#1\off\par}\nobreak\vskip2mm}
+\def\PAPPage#1#2#3{\par\penalty-100\papIndex{#1}{1}{0}{#2 #3}\papTitle{#2\quad #3}}
+\def\head#1{\par\vskip2.5mm{\sz{14}{21}\bold\col{\accent}#1\off\par}\nobreak\vskip1mm}
+\def\qbg{.906 .95 .994}\long\def\quotept#1#2#3{\par\vskip2.5mm\setbox2=\vbox{\def\rowaccent{#1}\hsize=\dimexpr\linewidth-12mm\relax\vskip4mm{\bold\col{#1}#2\off\par}#3\par\vskip4mm}\hbox{\rlap{\col{\qbg}\vrule width\linewidth height\ht2 depth\dp2\off}\kern6mm\box2}\vskip2.5mm}
+\def\inline#1{\leavevmode\hbox{\setbox0=\hbox{\mono\kern1.6pt#1\kern1.6pt}\rlap{\lower2.7pt\vbox{\offinterlineskip\col{.924 .928 .94}\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\kern.85pt\dotrow\off}}\col{.875 0 .435}\box0\off}}\def\green{0 .52 .39}
+\def\p#1{\hbox to\hsize{\col{0 .415 1}>>>\off\ #1\hfil}}
+\def\o#1{\hbox{\kern2.4em\col{0 .465 .61}#1\off}}\def\pur{.49 .225 .98}\long\def\FillPoint#1#2{\begingroup\def\qbg{.969 .958 1}\quotept{\pur}{●\quad #1}{#2}\endgroup}
+
+\long\def\pair#1#2{\par\nointerlineskip\hbox to\linewidth{\vtop{\hsize=51mm\raggedright\sz{10.6}{17}\strut #1\par}\hfil\vtop{\hsize=111mm\sz{11.5}{18}\strut #2\strut\par}}\vskip1mm\linebar{.82 .87 .93}{.5pt}\vskip1mm}
+\def\noteLine#1{\hbox{\col{.31 .41 .55}#1\off}}
+\long\def\sample#1{\par\vskip2mm\begingroup\setbox2=\vbox{\hsize=\dimexpr\linewidth-12mm\relax\mono\sz{10.4}{14.4}\vskip2.5mm #1\vskip2.5mm}\hbox{\rlap{\lower\dp2\hbox{\dotfield{\dimexpr\ht2+\dp2\relax}}}\kern6mm\box2}\endgroup\vskip2mm}
+\long\def\tipbox#1#2{\begingroup\def\qbg{.934 .978 .969}\quotept{\green}{#1}{\sz{11.5}{18}#2}\endgroup}
+
+
+
+\def\tableStart{\par\addvspace{3.2mm}\nobreak}
+\makeatletter
+% Each dotted stroke is one line in the PDF stream.
+\def\dotfield#1{\begingroup
+  \dimen@=#1\relax
+  \edef\dotwidth{\strip@pt\dimexpr\linewidth*7200/7227-1pt\relax}%
+  \special{pdf:literal q .875 G .87 w 1 J [0 3] 0 d}%
+  \dimen2=.75bp
+  \loop\ifdim\dimen@>1.8bp
+    \advance\dimen@ by -1.8bp
+    \edef\doty{\strip@pt\dimexpr\dimen@*7200/7227\relax}%
+    \special{pdf:literal \ifdim\dimen2<1bp 0.75\else 2.25\fi\space \doty\space m \dotwidth\space \doty\space l S}%
+    \dimen2=\dimexpr3bp-\dimen2\relax
+  \repeat
+  \special{pdf:literal Q}\endgroup}
+\makeatother
+\long\def\codepanel#1#2{\par\nointerlineskip\hbox to\linewidth{%
+  \rlap{\lower#1\hbox{\dotfield{#1}}}\hfil
+  \vtop to#1{\hsize=\dimexpr\linewidth-12mm\relax\hrule height0pt\vfil#2\par\vfil}\hfil}}
+\def\csnum#1{{\col{.465 .12 1}#1\off}}
+\def\csstr#1{{\col{0 .48 .23}#1\off}}
+\def\cscmt#1{{\col{.31 .41 .55}#1\off}}
+\def\cskw#1{{\col{.05 .33 .8}#1\off}}
+\def\raw#1{\hbox{#1}}
+\def\state#1#2#3#4{\hbox to\linewidth{\hbox to58mm{\strut#1\hfil}\hbox to55mm{#2\hfil}\hbox to25mm{#3\hfil}#4\hfil}\vskip2.5mm\linebar{.76 .84 .95}{.6pt}\vskip2.5mm}
+
+% Standalone output: no prompt gutter, allow breaks at spaces.
+\def\plainOutput#1{\begingroup\parskip=0pt\sz{9.8}{14.4}\raggedright
+  \noindent\col{0 .465 .61}\strut#1\off\par\endgroup}

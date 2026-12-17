@@ -1,5 +1,6 @@
 ﻿# 项目内部规划
 /PLAN.md
+/plan/
 
 # Python
 __pycache__/
@@ -19,3 +20,6 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+/tmp/
+/AGENTS.md

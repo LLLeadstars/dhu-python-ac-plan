@@ -1,0 +1,246 @@
+\clearpage\begingroup\parskip=0pt\sz{12}{18}\PAPTopic{num}{数值类型}
+\kind{声明}
+\sample{
+\p{x, y1, y2, z = {\col{.465 .12 1}1\off}, {\col{.465 .12 1}3.1\off}, {\col{.465 .12 1}2.5e2\off}, {\col{.465 .12 1}5\off} + {\col{.465 .12 1}2j\off}\quad{\col{.32 .41 .54}\#整数，浮点数，浮点数，复数\off}}
+\noteLine{\# 二进制整数，八进制整数，十六进制整数}
+\p{x1, x2, x3 = {\col{.465 .12 1}0b101\off}, {\col{.465 .12 1}0o12\off}, {\col{.465 .12 1}0x1A\off}}
+}
+{\bold\col{\accent}查询与修改\off}\quad 用变量名查询，重新赋值来修改变量的值。\par
+{\bold\col{\accent}运算\off}\quad%
+数值类型之间可以进行混合运算，结果会自动转换为更广泛的类型（\inline{int} → \inline{float} → \inline{complex}）。\par
+\tableStart\pair{\bold 运算符}{\bold 说明}
+\pair{\inline{**}}{幂运算（指数）}
+\pair{\inline{+x}, \inline{-x}}{正号、负号（一元运算符）}
+\pair{\inline{*}, \inline{/}, \inline{//}, \inline{\%}}{乘法、除法、整除、取余}
+\pair{\inline{+}, \inline{-}}{加法、减法}
+注意：整数或浮点数相除，\inline{/} 的结果是 \inline{float}，即使能整除（\inline{4/2} → \inline{2.0}）。\inline{//} 是向下取整的整除。\par
+\sample{
+\p{{\col{.465 .12 1}2\off} ** {\col{.465 .12 1}3\off}, {\col{.465 .12 1}4\off} / {\col{.465 .12 1}3\off}, {\col{.465 .12 1}4\off} // {\col{.465 .12 1}2\off}, {\col{.465 .12 1}7\off} \% {\col{.465 .12 1}3\off}}
+\o{({\col{.465 .12 1}8\off}, {\col{.465 .12 1}1.3333333333333333\off}, {\col{.465 .12 1}2\off}, {\col{.465 .12 1}1\off})}
+}
+\kind{常见数值操作函数}
+\tableStart\pair{\bold 函数}{\bold 说明}
+\pair{\inline{abs(x)}}{绝对值}
+\pair{\inline{round(x, ndigits)}}{保留 \inline{ndigits} 位小数，恰好居中时取偶数}
+\pair{\inline{pow(x, y)}}{等价于 \inline{x ** y}}
+\pair{\inline{int}, \inline{float}, \inline{complex}}{类型转换}
+\sample{
+
+\p{abs(-{\col{.465 .12 1}5\off}), round({\col{.465 .12 1}3.14159\off}, {\col{.465 .12 1}2\off}), pow({\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off}), int({\col{.465 .12 1}3.14\off})}
+\o{({\col{.465 .12 1}5\off}, {\col{.465 .12 1}3.14\off}, {\col{.465 .12 1}8\off}, {\col{.465 .12 1}3\off})}
+}
+\tipbox{数值类型的不可变性}{
+数值是不可变类型，运算不会改变原数值。要让变量指向运算结果，需要重新赋值。\par
+}
+\clearpage\endgroup\PAPTopic{str}{str —— 不可变序列}
+\kind{声明}使用成对的 \inline{'}, \inline{"} 或 \inline{'''}。例: \inline{s = 'this is a string'}\par
+\sample{
+\noteLine{\#字符串的声明}
+\p{s1, s2, s3 = {\col{0 .525 .245}'i'\off}, {\col{0 .525 .245}"love"\off}, {\col{0 .525 .245}''\off}{\col{0 .525 .245}'dhu'\off}{\col{0 .525 .245}''\off}}
+}
+\kind{查}\inline{[index]} 索引；\inline{[start:end:step]}切片（左闭右开）；成员资格 \inline{in}\par
+\tipbox{需要注意的细节}{
+序列类型中，所有索引值，即下标，均从 0 开始\par
+\hbox{\mono\quad s\qquad\quad 9 8 7 6 5 4 3 2 1}\hbox{\mono\quad index\quad 0 1 2 3 4 5 6 7 8}
+如在以上字符串 \inline{s} 中，有 \inline{s[0] == '9', s[7] == '2'}\par
+\sample{
+\noteLine{\#字符串的查询}
+\p{s2[{\col{.465 .12 1}0\off}], s3[{\col{.465 .12 1}0\off}:{\col{.465 .12 1}2\off}], {\col{0 .525 .245}'i'\off} in s1}
+\o{({\col{0 .525 .245}'l'\off}, {\col{0 .525 .245}'dh'\off}, True)}
+}
+}
+\kind{修改}
+“增长”：\inline{+}，\inline{*} 运算符；\par
+“截取”：使用 \inline{[]} 切片；\par
+特殊修改：见下表，格式化字符串会在后续章节详细解释。\par
+\clearpage\head{字符串的常用方法}
+\tableStart\pair{\bold 方法}{\bold 说明}
+\pair{\inline{.join(iterable)}}{多字符串拼接：使用调用字符串作为分隔符，连接可迭代对象中的元素}
+\pair{\inline{.lower()}}{将字符串中的所有大写字符转换为小写}
+\pair{\inline{.upper()}}{将字符串中的所有小写字符转换为大写}
+\pair{\inline{.strip()}}{去除字符串两端的空白字符（空格、换行、制表符等）}
+\pair{\inline{.split(sep)}}{按指定的分隔符 \inline{sep} 拆分字符串，返回列表}
+\pair{\inline{.replace(old, new)}}{将字符串中的所有 \inline{old} 子串替换为 \inline{new} 子串}
+\pair{\inline{.find(sub)}}{查找子串 \inline{sub} 第一次出现的索引，未找到返回 \inline{-1}}
+\pair{\inline{.format()}}{格式化字符串，使用 \inline{\{\}} 占位符替换为传入的参数}
+\sample{
+\noteLine{\#字符串的修改}
+\p{s1 + s2, s1 * {\col{.465 .12 1}3\off}, {\col{0 .525 .245}' '\off}.join([s1, s2, s3])}
+\o{({\col{0 .525 .245}'ilove'\off}, {\col{0 .525 .245}'iii'\off}, {\col{0 .525 .245}'i love dhu'\off})}
+\p{s2.upper()}
+\o{{\col{0 .525 .245}'LOVE'\off}}
+\p{{\col{0 .525 .245}'i love dhu'\off}.split({\col{0 .525 .245}' '\off})}
+\o{[{\col{0 .525 .245}'i'\off}, {\col{0 .525 .245}'love'\off}, {\col{0 .525 .245}'dhu'\off}]}
+\p{{\col{0 .525 .245}'i love dhu'\off}.replace({\col{0 .525 .245}'i'\off}, {\col{0 .525 .245}'you'\off})}
+\o{{\col{0 .525 .245}'you love dhu'\off}}
+}
+\tipbox{不可变性质的体现}{
+以上各类修改方法，涉及字符串修改的操作会返回结果，原字符串并未改变\par
+}
+\clearpage\begingroup\parskip=1pt\sz{12}{19}\PAPTopic{list}{list —— 可变序列}
+\kind{声明}使用 \inline{[]} 与 \inline{,}。例如 \inline{lst = [3.1, '4', 15]}\par
+\inline{list} 中的每一项可以是不同类型的元素，甚至是一个新的列表或者元组。\par
+\sample{
+\noteLine{\# 列表的声明}
+\p{lst1, lst2 = [{\col{.465 .12 1}1\off}, {\col{.465 .12 1}2\off}, {\col{.465 .12 1}3\off}], [{\col{0 .525 .245}'a'\off}, {\col{0 .525 .245}'b'\off}, {\col{0 .525 .245}'c'\off}]}
+\p{lst3 = [{\col{.465 .12 1}1\off}, {\col{0 .525 .245}'hello'\off}, [{\col{.465 .12 1}4\off}, {\col{.465 .12 1}5\off}]]}
+}
+\pdfbookmark[3]{tuple 与单元素元组}{tuple}\tipbox{tuple —— 不可变序列}{
+与可变序列 \inline{list} 类似，使用 \inline{()} 与 \inline{,} 进行声明\par
+单元素元组要保留逗号，如 \inline{(3,)}。其相关查询操作同 \inline{list} 通用，但因其不可变性质，没有修改操作\par
+}
+\kind{查}
+\inline{[]} 运算符（索引/切片）、\inline{in} 运算符；\par
+特殊查找：见下表\par
+\tableStart\pair{\bold 方法 / 函数}{\bold 说明}
+\pair{\inline{len(L)}}{返回序列 \inline{L} 中元素的个数}
+\pair{\inline{max(L)}}{返回序列 \inline{L} 中元素的最大值}
+\pair{\inline{min(L)}}{返回序列 \inline{L} 中元素的最小值}
+\pair{\inline{L.index(obj)}}{返回序列 \inline{L} 中元素 \inline{obj} 第一次出现位置的索引}
+\pair{\inline{L.count(obj)}}{统计并返回 \inline{obj} 在 \inline{L} 中出现的次数}
+\sample{
+\noteLine{\# 列表的查询}
+\p{lst1[{\col{.465 .12 1}0\off}], lst1[{\col{.465 .12 1}0\off}:{\col{.465 .12 1}2\off}], {\col{.465 .12 1}2\off} in lst1, lst1.index({\col{.465 .12 1}2\off})}
+\o{({\col{.465 .12 1}1\off}, [{\col{.465 .12 1}1\off}, {\col{.465 .12 1}2\off}], True, {\col{.465 .12 1}1\off})}
+\noteLine{\# lst3[2] 是列表 [4, 5]，再取下标为 1 的元素}
+\p{lst3[{\col{.465 .12 1}2\off}][{\col{.465 .12 1}1\off}]}
+\o{{\col{.465 .12 1}5\off}}
+}
+\kind{修改}
+“增长”：\inline{.append(x)}、\inline{.insert(i, x)}、\inline{.extend(iterable)}\par
+“删除”：\inline{.pop(i)}、\inline{.remove(x)}、\inline{del lst[i]}\par
+修改元素：\inline{lst[i] = x}\par
+\clearpage\endgroup\head{列表的修改}
+\tableStart\pair{\bold 方法}{\bold 说明}
+\pair{\inline{.append(x)}}{在列表末尾添加一个元素 \inline{x}}
+\pair{\inline{.insert(i, x)}}{在索引 \inline{i} 处插入元素 \inline{x}}
+\pair{\inline{.extend(iterable)}}{将可迭代对象中的所有元素追加到列表末尾}
+\pair{\inline{.pop(i=-1)}}{删除并返回索引 \inline{i} 处的元素（默认末尾）}
+\pair{\inline{.remove(x)}}{删除列表中第一个值为 \inline{x} 的元素}
+\pair{\inline{del lst[i]}}{删除索引 \inline{i} 处的元素（也可用切片删除一段）}
+\pair{\inline{lst[i] = x}}{将索引 \inline{i} 处的元素修改为 \inline{x}}
+\sample{
+\noteLine{\# 列表的修改}
+\p{lst = [{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off}]}
+\p{lst.append({\col{.465 .12 1}4\off}), lst}
+\o{(None, [{\col{.465 .12 1}1\off}, {\col{.465 .12 1}2\off}, {\col{.465 .12 1}3\off}, {\col{.465 .12 1}4\off}])}
+\p{lst.insert({\col{.465 .12 1}1\off},{\col{.465 .12 1}99\off}), lst}
+\o{(None, [{\col{.465 .12 1}1\off}, {\col{.465 .12 1}99\off}, {\col{.465 .12 1}2\off}, {\col{.465 .12 1}3\off}, {\col{.465 .12 1}4\off}])}
+\p{lst.extend([{\col{.465 .12 1}5\off},{\col{.465 .12 1}6\off}]), lst}
+\o{(None, [{\col{.465 .12 1}1\off}, {\col{.465 .12 1}99\off}, {\col{.465 .12 1}2\off}, {\col{.465 .12 1}3\off}, {\col{.465 .12 1}4\off}, {\col{.465 .12 1}5\off}, {\col{.465 .12 1}6\off}])}
+\p{lst.pop(), lst.pop({\col{.465 .12 1}1\off}), lst\quad{\col{.32 .41 .54}\# pop返回被删值，逗号分隔多个表达式\off}}
+\o{({\col{.465 .12 1}6\off}, {\col{.465 .12 1}99\off}, [{\col{.465 .12 1}1\off}, {\col{.465 .12 1}2\off}, {\col{.465 .12 1}3\off}, {\col{.465 .12 1}4\off}, {\col{.465 .12 1}5\off}])}
+\p{lst.remove({\col{.465 .12 1}2\off}), lst}
+\o{(None, [{\col{.465 .12 1}1\off}, {\col{.465 .12 1}3\off}, {\col{.465 .12 1}4\off}, {\col{.465 .12 1}5\off}])}
+\p{del lst[{\col{.465 .12 1}0\off}]}
+\p{lst}
+\o{[{\col{.465 .12 1}3\off}, {\col{.465 .12 1}4\off}, {\col{.465 .12 1}5\off}]}
+\p{lst[{\col{.465 .12 1}0\off}] = {\col{.465 .12 1}100\off}}
+\p{lst}
+\o{[{\col{.465 .12 1}100\off}, {\col{.465 .12 1}4\off}, {\col{.465 .12 1}5\off}]}
+}
+\tipbox{可变性质的体现}{
+以上所有修改操作都是\markit{原地修改}列表本身，不会创建新列表。因此不需要重新赋值，原列表已被改变。\par
+}
+\clearpage\PAPTopic{dict}{dict —— 映射类型（可变）}
+字典反映的是一种映射关系——由成对的 \markit{键 (Key)} 和 \markit{值 (Value)} 组成。\par
+\tipbox{}{
+字典的键必须是可哈希的对象（如整数、字符串、元素均可哈希的元组），值可以是任意类型。\par
+}
+\kind{声明}
+使用 \inline{\{\}}, \inline{:} 与 \inline{,}。例：\inline{dic = \{key: value, ...\}}\par
+或 \inline{dic = dict(key1=value1, key2=value2, ...)}\par
+\sample{
+\noteLine{\# 字典的声明}
+\p{d1 = \{{\col{0 .525 .245}'name'\off}:{\col{0 .525 .245}'张三'\off}, {\col{0 .525 .245}'age'\off}:{\col{.465 .12 1}20\off}\}}
+\p{d2 = dict(name={\col{0 .525 .245}'李四'\off}, age={\col{.465 .12 1}22\off})}
+}
+\kind{查}
+\inline{d[key]}（键不存在会报错）\par
+\inline{.get(key, default)}（安全查询）\par
+特殊查询：\par
+\tableStart\pair{\bold 方法}{\bold 说明}
+\pair{\inline{d.keys()}}{返回字典所有键组成的视图}
+\pair{\inline{d.values()}}{返回字典所有值组成的视图}
+\pair{\inline{d.items()}}{返回字典所有（键，值）元组组成的视图}
+\sample{
+\noteLine{\# 字典的查询}
+\p{d1[{\col{0 .525 .245}'name'\off}], d1.get({\col{0 .525 .245}'score'\off},{\col{.465 .12 1}0\off})}
+\o{({\col{0 .525 .245}'张三'\off}, {\col{.465 .12 1}0\off})}
+}
+\kind{修改}
+增/改：\inline{d[key] = value}（键不存在则新增，存在则覆盖）\par
+删：\inline{del d[key]} 或 \inline{.pop(key)}\par
+\clearpage\head{字典的修改}
+\tableStart\pair{\bold 方法}{\bold 说明}
+\pair{\inline{d[key] = value}}{若键存在则修改值，若不存在则添加新键值对}
+\pair{\inline{del d[key]}}{删除键为 \inline{key} 的键值对（键不存在报错）}
+\pair{\inline{.pop(key[, default])}}{删除并返回键 \inline{key} 对应的值；若键不存在且未提供默认值则报错}
+\sample{
+\noteLine{\# 字典的修改}
+\p{d = \{{\col{0 .525 .245}'a'\off}:{\col{.465 .12 1}1\off},{\col{0 .525 .245}'b'\off}:{\col{.465 .12 1}2\off}\}}
+\p{d[{\col{0 .525 .245}'c'\off}]={\col{.465 .12 1}3\off}}
+\p{d}
+\o{\{{\col{0 .525 .245}'a'\off}:{\col{.465 .12 1}1\off},{\col{0 .525 .245}'b'\off}:{\col{.465 .12 1}2\off},{\col{0 .525 .245}'c'\off}:{\col{.465 .12 1}3\off}\}}
+\p{d[{\col{0 .525 .245}'a'\off}]={\col{.465 .12 1}99\off}}
+\p{d}
+\o{\{{\col{0 .525 .245}'a'\off}:{\col{.465 .12 1}99\off},{\col{0 .525 .245}'b'\off}:{\col{.465 .12 1}2\off},{\col{0 .525 .245}'c'\off}:{\col{.465 .12 1}3\off}\}}
+\p{del d[{\col{0 .525 .245}'b'\off}]}
+\p{d}
+\o{\{{\col{0 .525 .245}'a'\off}:{\col{.465 .12 1}99\off},{\col{0 .525 .245}'c'\off}:{\col{.465 .12 1}3\off}\}}
+\p{d.pop({\col{0 .525 .245}'c'\off}), d}
+\o{({\col{.465 .12 1}3\off}, \{{\col{0 .525 .245}'a'\off}:{\col{.465 .12 1}99\off}\})}
+}
+\tipbox{可变性质的体现}{
+字典的增、删、改操作都是\markit{原地修改}，不会创建新字典。\par
+}
+\clearpage\PAPTopic{set}{set —— 集合（可变，无序，不重复）}
+\kind{声明}
+使用 \inline{\{\}} 与 \inline{,}。例：\inline{set1 = \{1, 2, 3\}}\par
+或 \inline{set1 = set([1, 2, 3])}\par
+注意：空集合必须用 \inline{set()}，不能使用 \inline{\{\}}（\inline{\{\}} 是空字典）。\par
+\sample{
+\noteLine{\# 集合的声明}
+\p{s1, s2, s3 = \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off}\}, set([{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off}]), set({\col{0 .525 .245}'hello'\off})}
+\noteLine{\# s3 结果：\{'h','e','l','o'\}（重复元素去重）}
+}
+\kind{查}成员资格 \inline{in}\par
+\sample{
+\noteLine{\# 集合的查询}
+\p{s1 = \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off}\}; {\col{.465 .12 1}2\off} in s1, {\col{.465 .12 1}5\off} in s1}
+\o{(True, False)}
+}
+\kind{修改}
+增：\inline{.add(x)}\par
+删：\inline{.remove(x)}（不存在报错）、\inline{.discard(x)}（不存在不报错）、\par
+\inline{.pop()}（任意删除并返回）\par
+集合运算：并集 \inline{|}，交集 \inline{\&}，差集 \inline{-}，对称差 \inline{\textasciicircum{}}\par
+\clearpage\head{集合的方法与运算}
+\tableStart\pair{\bold 方法 / 操作符}{\bold 说明}
+\pair{\inline{.add(x)}}{向集合中添加元素 \inline{x}（若已存在则无变化）}
+\pair{\inline{.remove(x)}}{删除元素 \inline{x}，若不存在则抛出 \inline{KeyError}}
+\pair{\inline{.discard(x)}}{删除元素 \inline{x}，若不存在也不报错}
+\pair{\inline{.pop()}}{任意删除并返回一个元素（集合为空则报错）}
+\pair{\inline{A | B}}{返回 A 与 B 的并集}
+\pair{\inline{A \& B}}{返回 A 与 B 的交集}
+\pair{\inline{A - B}}{返回 A 与 B 的差集}
+\pair{\inline{A \textasciicircum{} B}}{返回 A 与 B 的对称差}
+\sample{
+\noteLine{\# 集合的修改}
+\p{s = \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off}\}}
+\p{s.add({\col{.465 .12 1}4\off}), s}
+\o{(None, \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off},{\col{.465 .12 1}4\off}\})}
+\p{s.remove({\col{.465 .12 1}2\off}), s}
+\o{(None, \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}3\off},{\col{.465 .12 1}4\off}\})}
+\p{s.discard({\col{.465 .12 1}10\off}), s\quad{\col{.32 .41 .54}\# 10不存在，不报错\off}}
+\o{(None, \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}3\off},{\col{.465 .12 1}4\off}\})}
+\p{s.pop(), s\quad{\col{.32 .41 .54}\# 任意删除一个元素\off}}
+\o{({\col{.465 .12 1}1\off}, \{{\col{.465 .12 1}3\off},{\col{.465 .12 1}4\off}\})}
+\noteLine{\# 集合运算（返回新集合，原集合不变）}
+\p{A, B = \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off}\}, \{{\col{.465 .12 1}3\off},{\col{.465 .12 1}4\off},{\col{.465 .12 1}5\off}\}}
+\p{A | B, A \& B, A - B, A \textasciicircum{} B}
+\o{(\{{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}3\off},{\col{.465 .12 1}4\off},{\col{.465 .12 1}5\off}\}, \{{\col{.465 .12 1}3\off}\}, \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off}\}, \{{\col{.465 .12 1}1\off},{\col{.465 .12 1}2\off},{\col{.465 .12 1}4\off},{\col{.465 .12 1}5\off}\})}
+}
+\tipbox{可变性质的体现}{
+\inline{.add()}, \inline{.remove()}, \inline{.discard()}, \inline{.pop()} 都是\markit{原地修改}集合。而集合运算（\inline{|}, \inline{\&}, \inline{-}, \inline{\textasciicircum{}}）返回的是\markit{新集合}，原集合不变。\par
+}
