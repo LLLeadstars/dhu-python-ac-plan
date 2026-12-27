@@ -94,4 +94,10 @@ python -B interactive/build.py
 | `runtime/`、`tk/`、`runner.js`、`console.js` | 离线 CPython、课程窗口、脚本编辑和交互命令 |
 | `page.html`、`base.js`、`app.js`、`learn.js`、`hub.js`、`share.js` | 页面、指引、作答、进度、复习与分享 |
 
-浏览器中运行的是 CPython 3.9.5，支持课程用到的常用标准库。Tkinter 在网页里模拟常用控件，窗口外观和部分功能请在桌面 Python 3.9 中复核。页脚「关于小灶」可下载运行包、许可和小猪表情。详见[运行库说明](runtime/README.md)、[表情素材与生成提示词](STICKERS.md)及 [Noto Emoji 许可](NOTICE.txt)。
+浏览器中运行的是 CPython 3.9.5，支持课程用到的常用标准库。Tkinter 在网页里模拟常用控件，窗口外观和部分功能请在桌面 Python 3.9 中复核。
+
+## 关于小灶
+
+点开页脚的「关于小灶」，可以读到我在 v2.0 讲义里写的[后记](../previews/PAP-小灶-后记.png)。这回又补了几句，讲讲我是怎么从第一章那张「厨师长练习」的表格，一路折腾出这份小灶的。
+
+切换到「开源组件与许可」，可以查看许可原文、下载运行包和小猪表情。详见[运行库说明](runtime/README.md)、[表情素材与生成提示词](STICKERS.md)及 [Noto Emoji 许可](NOTICE.txt)。

@@ -86,22 +86,54 @@ const licenses={
   cpython:['CPython 3.9.5','Python 解释器','PSF 2.0 等','https://github.com/python/cpython/tree/v3.9.5','CPython-3.9.5-LICENSE.txt'],
   noto:['Noto Emoji','Google 小猪形象','Apache 2.0','https://github.com/googlefonts/noto-emoji','PAP-Noto-Emoji-NOTICE.txt'],
 };
-function about(){
-  modal('关于小灶',`<div class="about-hero">${pigSticker('read')}<div><h3>Python AC Plan</h3><small>LLLeadstars　·　PAP 讲义 v2.0</small></div>
+function about(pane='letter'){
+  const tabs=[['letter','讲义'+postscript.title,'book'],['credits','开源组件与许可','layers']];
+  modal('关于小灶',`<div class="about-hero">${pigSticker('read')}<div><h3>Python AC Plan</h3><small>LLLeadstars　·　期末小灶 v2.1</small></div>
       ${outside(projectURL,'GitHub 仓库','repo')}</div>
     <p class="about-copy">配合东华大学 150611《计算思维与人工智能（Python语言）》的复习工具。${sampleSource}计时与评分供练习参考，Tkinter 支持课程常用控件。</p>
-    <div class="row between"><h3>开源组件与许可</h3><small>许可原文可离线查阅</small></div>
+    <div class="about-tabs" role="tablist" aria-label="关于小灶">
+      ${tabs.map(([id,name,ic])=>btn('abouttab:'+id,h(name),ic,'about-tab',
+        `role="tab" id="about-tab-${id}" aria-controls="about-${id}" aria-selected="${id===pane}" tabindex="${id===pane?0:-1}"`)).join('')}
+    </div>
+    <article class="postscript" role="tabpanel" id="about-letter" aria-labelledby="about-tab-letter" tabindex="0" ${pane==='letter'?'':'hidden'}>
+      ${postscript.html}
+      <footer>${h(postscript.date)}</footer>
+    </article>
+    <section role="tabpanel" id="about-credits" aria-labelledby="about-tab-credits" tabindex="0" ${pane==='credits'?'':'hidden'}>
+    <p class="small muted">许可原文可离线查阅</p>
     <div class="licenses">${Object.entries(licenses).map(([id,[name,role,license,url]])=>`<div><div>${outside(url,name)}<small>${role}</small></div><span>${license}</span>
       ${btn('notice:'+id,'查看许可 '+icon('right',14),'','link',`aria-label="查看 ${name} 许可"`)}</div>`).join('')}</div>
     <div class="row between wrapline extras"><details class="sticker-shelf"><summary>小猪表情包</summary><p class="small muted">首页使用 Google Noto Emoji 原图。厨师长和满分小猪是参考原图生成的学习表情，均为非官方衍生图。</p>
       <div class="pig-gallery"><div>${pigSticker('read')}${btn('sticker:chef','厨师长','download','link')}</div><div>${pigSticker('yay')}${btn('sticker:ac','满分小猪','download','link')}</div></div></details>
       ${btn('runtime','下载运行包与许可','download','link')}</div>
-    <p class="small muted local-note">进度和最近 5 份机考答卷只存在当前浏览器。移动文件、换浏览器或清除数据后，可能无法找回。</p>`,'about');
+    <p class="small muted local-note">进度和最近 5 份机考答卷只存在当前浏览器。移动文件、换浏览器或清除数据后，可能无法找回。</p>
+    </section>`,'about about-hub');
+  box.querySelector('.about-tabs').addEventListener('keydown',event=>{
+    const buttons=[...event.currentTarget.querySelectorAll('[role=tab]')];
+    const index=buttons.indexOf(event.target);
+    if(index<0)return;
+    const next={Home:0,End:buttons.length-1,ArrowLeft:(index+buttons.length-1)%buttons.length,ArrowRight:(index+1)%buttons.length}[event.key];
+    if(next===undefined)return;
+    event.preventDefault();
+    buttons[next].click();
+  });
+}
+function aboutTab(pane){
+  const body=box.querySelector('.inside');
+  if(!box.classList.contains('about-hub'))return;
+  for(const tab of body.querySelectorAll('[role=tab]')){
+    const selected=tab.id==='about-tab-'+pane;
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected?0:-1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
+    if(selected)tab.focus({preventScroll:true});
+  }
+  body.scrollTop=0;
 }
 const noticeText=id=>JSON.parse($('#notice').textContent)[id];
 function noticePanel(id){
   const [name,,,url]=licenses[id];
-  modal(name+' · 许可与署名',`<div class="row between wrapline">${btn('license','关于小灶','back','link')}${outside(url,'上游项目')}${btn('saveNotice:'+id,'下载原文','download','soft')}</div>
+  modal(name+' · 许可与署名',`<div class="row between wrapline">${btn('license:credits','关于小灶','back','link')}${outside(url,'上游项目')}${btn('saveNotice:'+id,'下载原文','download','soft')}</div>
     <pre class="license" tabindex="0">${h(noticeText(id))}</pre>`,'about');
 }
 function askErase(){
@@ -129,6 +161,6 @@ function eraseHere(){
 const hubActions={
   start:startHere,tour:()=>{tourIndex=0;replaying=true;switchPage('home');},
   tourstep:moveTour,tourdismiss:()=>{dismissTour();switchPage('home');},trycode:tryCode,
-  erase:askErase,eraseconfirmed:eraseHere,notice:noticePanel,
+  erase:askErase,eraseconfirmed:eraseHere,notice:noticePanel,abouttab:aboutTab,
   saveNotice:id=>download(licenses[id][4],noticeText(id)),
 };

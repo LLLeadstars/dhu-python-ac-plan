@@ -177,6 +177,37 @@ def _blocks(rows):
             yield _Block("p", "<p>" + _inline(line) + "</p>")
 
 
+def postscript_v2():
+    """摘取讲义的 v2.0 后记。两处小灶增补只用于网页，原书仍以章节源文件为准。"""
+    lines = (_CHAPTERS / "postscript/PAP-Postscript.md").read_text(encoding="utf-8").splitlines()
+    heading = "# 后记 v2.0"
+    if lines.count(heading) != 1:
+        raise ValueError("讲义中应当有且只有一篇后记 v2.0。")
+    start = lines.index(heading) + 1
+    end = next((i for i in range(start, len(lines)) if lines[i].startswith("# ")), len(lines))
+    body = lines[start:end]
+    def after(anchor):
+        matches = [i for i, line in enumerate(body) if line.endswith(anchor)]
+        if len(matches) != 1:
+            raise ValueError("无法定位后记 v2.0 的网页增补位置 " + anchor)
+        return matches[0]
+
+    i = after("并完成了大量的内容修订。") + 1
+    body[i:i] = [
+        "讲义写完，我又想起了第一章的「厨师长练习」。我在那儿请大家填完表格，再打开 IDLE，"
+        "把那几行代码逐行敲一遍，看看自己填得对不对。既然如此，何不干脆把 Python 也塞进讲义里呢？",
+        "于是我又拉着 GPT 折腾了一番，把老师和同学提供的历年复习资料整理成了七套样卷，"
+        "自己又出了三套模拟卷。这下，大家可以一边看讲义一边写程序，兴致来了，还能掐上 90 分钟，"
+        "考自己一回。至于改卷的活儿，就交给「期末小灶」里的这头小猪了。",
+    ]
+    body[after("交叉引用和实时预览了。")] += "甚至是这样一份功能齐全的「期末小灶」了。"
+    blocks = list(_blocks(body))
+    if not blocks or blocks[-1].kind != "h4" or not any(b.kind == "p" for b in blocks):
+        raise ValueError("后记 v2.0 缺少正文或落款。")
+    return {"title": heading[2:], "html": "\n".join(b.html for b in blocks[:-1]),
+            "date": blocks[-1].label}
+
+
 def answer_note(markdown):
     """每题只取本题解析，排除下一组练习的「A.n」总标题。"""
     current = re.split(r"^## A\.\d+", markdown, maxsplit=1, flags=re.M)[0]

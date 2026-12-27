@@ -148,7 +148,7 @@ def as_json(data):
 
 def lecture():
     from course import practice_index
-    from reader import reading_index
+    from reader import postscript_v2, reading_index
     from warmups import warmups
     ch1 = (ROOT / "chapters/ch01/PAP-Ch1.md").read_text(encoding="utf-8")
     section = ch1.split("## 1.3　厨师长练习\n", 1)[1]
@@ -179,7 +179,8 @@ def lecture():
         assert 0 <= item["correct"] < len(item["options"]) <= 5, key
         assert item["why"] and item["prompt"] and item["title"], key
         ast.parse(item["code"], feature_version=9)
-    return {"chef": rows, "exercises": exercises, "reading": chapters, "warmups": quizzes}
+    return {"chef": rows, "exercises": exercises, "reading": chapters, "warmups": quizzes,
+            "postscript": postscript_v2()}
 
 
 def build():

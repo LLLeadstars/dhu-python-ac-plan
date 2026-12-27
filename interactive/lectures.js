@@ -1,5 +1,5 @@
 /* 讲义页码都按纸面标号保存，打开 PDF 时跳过封面。 */
-const {chef,exercises,reading,warmups}=JSON.parse($('#lessons').textContent);
+const {chef,exercises,reading,warmups,postscript}=JSON.parse($('#lessons').textContent);
 function exercise(id){
   const p=exercises[id];
   modal('Practice '+id+'　'+h(p.title),`<div class="row between wrapline">${btn('book','讲义目录','back','link')}${btn('doc:book:'+(p.page+1),'原题 p.'+p.page,'open','soft')}</div>

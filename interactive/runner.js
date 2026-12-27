@@ -65,7 +65,7 @@ function labPage(){
       </section><section class="panel lab"><h3>运行说明</h3>
       <p>使用 Python 标准库练习。第三方包和外部网络不可用。文本文件用 UTF-8 和相对路径。</p>
       <p>Tkinter 提供课程常用控件模拟，真实桌面程序请下载到 IDLE 检查。</p>
-      ${btn('license','运行环境与许可','info','link')}</section></aside></div>`;
+      ${btn('license:credits','运行环境与许可','info','link')}</section></aside></div>`;
 }
 function labExamples(){
   modal('切换示例',`<p>选择后替换编辑器、标准输入和输入文件。需要保留的代码可以先下载。</p><div class="menu-list">${Object.entries(examples).map(([k,v])=>btn('example:'+k,v.label+icon('right'),'code','rowmenu')).join('')}</div>`);

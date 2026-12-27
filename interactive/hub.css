@@ -43,6 +43,31 @@ nav{gap:clamp(6px,1.15vw,17px)}
 .shortcut svg{color:#4c678e}.shortcut small{margin-left:auto;font-weight:400}.shortcut+.shortcut{border-top:1px solid var(--line)}
 /* 关于和数据管理 */
 dialog.about{width:min(620px,94vw)}
+dialog.about-hub[open]{width:min(712px,94vw);display:flex;flex-direction:column;overflow:hidden}
+.about-hub .dialog-head{flex:none}
+.about-hub .inside{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-top:0;scrollbar-gutter:stable}
+.about-hub .about-hero{margin-top:18px}
+.about-hub .about-copy{margin-bottom:6px}
+.about-tabs{position:sticky;top:0;z-index:1;display:flex;gap:27px;background:white;border-bottom:1px solid var(--line)}
+.btn.about-tab{font-size:15px;padding:0 3px;min-height:49px;color:var(--muted);position:relative;border-radius:4px}
+.about-tab[aria-selected=true]{color:var(--blue)}
+.about-tab[aria-selected=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue);border-radius:3px 3px 0 0}
+.about-hub [role=tabpanel]{padding-top:17px;scroll-margin-top:54px}
+.about-hub [role=tabpanel]:focus-visible{outline:2px solid #9fbfff;outline-offset:3px;border-radius:6px}
+.postscript{font-size:16px;line-height:1.96;color:#253955;overflow-wrap:anywhere}
+.postscript>p{margin:0 2px 14px;text-align:justify;text-indent:2em}
+.postscript blockquote{margin:0 0 16px;padding:12px 18px;background:#f2f6fd;border-left:3px solid #719ef9;border-radius:0 10px 10px 0;color:#234979;font:16px/1.9 "Source Han Serif SC","Songti SC",STSong,SimSun,serif}
+.postscript blockquote:last-of-type{margin:20px 0 13px}
+.postscript footer{text-align:right;color:var(--muted);font-size:14px;padding-right:3px}
+@media(max-width:500px){
+ .about-hub .inside{scrollbar-gutter:auto}.about-hub .about-hero{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+ .about-hub .about-hero .sticker{grid-row:1/3}.about-hub .about-hero .outside{justify-self:start;padding:4px 9px}
+ .about-hub .about-copy{font-size:13px;margin:12px 0 3px}
+ .about-tabs{gap:12px;justify-content:space-between}.about-tabs .about-tab{flex:1 1 auto;gap:5px;min-height:45px;font-size:14px}
+ .postscript{font-size:15px;line-height:1.91}.postscript blockquote{font-size:15px;padding:10px 13px}
+ .postscript>p{margin:0 0 13px}
+}
+@media(max-width:360px){.about-tab svg{display:none}.about-hub .about-hero small{font-size:11px}}
 .about-hero{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:14px;background:#edf4ff}
 .about-hero h3{font-size:21px}.about-hero .sticker{width:68px;height:68px}.about-hero small,.licenses small{display:block;margin-top:2px}
 .outside{display:inline-flex;gap:5px;align-items:center;text-decoration:none;font-size:13px}
