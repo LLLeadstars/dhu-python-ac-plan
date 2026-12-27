@@ -10,6 +10,8 @@
 
 **[下载期末小灶（HTML）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.1/PAP-Kitchen-v2.1.html)**　·　**[下载 v2.0 讲义（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.0/PAP-Handouts-v2.0.pdf)**　·　[在线阅读](archive/v2.0/PAP-Handouts-v2.0.pdf)　·　[历史版本](https://github.com/LLLeadstars/dhu-python-ac-plan/releases)　·　[反馈问题](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)
 
+**免费共享，源码公开，禁止商用。** [版权与使用声明](LICENSE.md)
+
 </div>
 
 ## 期末小灶预览
@@ -83,9 +85,15 @@ Windows 下双击章节目录中的 `preview.cmd` 即可实时预览。修改[�
 
 [查看编译命令、正文写法和常见问题](template/README.md)
 
-## 勘误与反馈
+## 版权与使用声明
 
-讲义和小灶均免费分享，欢迎转给一起复习的同学。样卷仅供复习参考，转发前请确认资料的分享范围。
+讲义和「期末小灶」均免费分享，欢迎转给一起复习的同学。转发时请保留作者署名（LLLeadstars）和项目来源。
+
+本项目的原创内容可用于个人学习、非商业教学和公益分享。**未经作者书面许可，禁止商用**，包括单独或打包售卖、提供付费下载、收录到付费题库或用作收费课程的配套资料。
+
+样卷和旧题仅供复习参考，转发前请确认资料的分享范围。第三方组件和素材遵循各自的许可。详见[完整声明](LICENSE.md)。
+
+## 勘误与反馈
 
 发现错误或有读不懂的地方，欢迎[提交 Issue](https://github.com/LLLeadstars/dhu-python-ac-plan/issues/new)，附上讲义版本、页码和相关原文，方便我定位。若是小灶的题目或评分有误，烦请一并附上题号和你的解法。
 
