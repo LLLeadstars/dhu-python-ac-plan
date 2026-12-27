@@ -2,15 +2,35 @@
 
 # Python AC Plan（PAP）
 
-**东华大学《计算思维与人工智能（Python语言）》期末复习讲义**
+**东华大学《计算思维与人工智能（Python语言）》期末复习资料**
 
 ![课程 150611](https://img.shields.io/badge/Course-150611-075CBF)
 ![Python 3.9](https://img.shields.io/badge/Python-3.9-3776AB?logo=python&logoColor=white)
-[![正式版 v2.0](https://img.shields.io/badge/Release-v2.0-21855B)](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/tag/v2.0)
+[![PAP v2.1](https://img.shields.io/badge/Release-v2.1-21855B)](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/tag/v2.1)
 
-**[下载 v2.0 正式版（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.0/PAP-Handouts-v2.0.pdf)**　·　[在线阅读](archive/v2.0/PAP-Handouts-v2.0.pdf)　·　[下载 v1.1（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v1.1/PAP-Handouts-v1.1.pdf)　·　[历史版本](https://github.com/LLLeadstars/dhu-python-ac-plan/releases)　·　[反馈问题](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)
+**[下载期末小灶（HTML）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.1/PAP-Kitchen-v2.1.html)**　·　**[下载 v2.0 讲义（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.0/PAP-Handouts-v2.0.pdf)**　·　[在线阅读](archive/v2.0/PAP-Handouts-v2.0.pdf)　·　[历史版本](https://github.com/LLLeadstars/dhu-python-ac-plan/releases)　·　[反馈问题](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)
 
 </div>
+
+## 期末小灶预览
+
+这一次，我把此前的 v2.0 讲义和手头的几份复习资料整理到了一张网页里，取名为「期末小灶」。
+
+讲义的章节和例题仍旧照原来的顺序编排。初次接触 Python 的同学，第 0 章先读一读，有个印象就好。原先留给大家的 19 组练习，我把它们放在了相应的小节旁边，又在几个容易出错的地方补了 10 道选做题。想动手试一试的时候，点开「选做练习」即可。
+
+网页里也放了一个 Python 3.9 的交互式环境。讲义里那些以 `>>>` 开头的例子，大家可以在里面逐行敲一遍，看看结果和自己想的一不一样。
+
+| [讲义与练习 · 数值类型（第 1 章）](previews/PAP-小灶-边读边练.png) | [程序填空 · 逐步推演（小灶一第 11 题）](previews/PAP-小灶-推演.png) |
+| :---: | :---: |
+| [![数值类型与整除、取余的选做练习](previews/PAP-小灶-边读边练.png)](previews/PAP-小灶-边读边练.png) | [![逐行查看程序执行过程中变量的变化](previews/PAP-小灶-推演.png)](previews/PAP-小灶-推演.png) |
+
+此外，我将老师和同学提供的历年复习资料整理成了 7 套样卷，又参照它们的题型自编了 3 套模拟卷，共计 150 题。另有 3 组题型稍有不同的旧题，附在试卷库末尾，供大家参考。
+
+大家可以挑几道题来做，也可以按样卷的要求，花 90 分钟完整地做一套。单选题 20 分，程序填空题 45 分，综合编程题 35 分。交卷后可以查看答案与解析，做错的题目会收录到错题本里。平时练习，程序填空题可以逐空查看提示，文件读写题也分别给出了网页练习和上机时的写法。解法有很多，网页里的测试用例有限，评分仅供参考。
+
+**使用方法**　下载上方的 HTML 文件，用电脑上的 Edge 或 Chrome 浏览器打开即可，无需联网或另行安装 Python。想在纸上做笔记的同学，仍可单独下载讲义。
+
+[模拟机考](previews/PAP-小灶-机考.png)　·　[编程题评测](previews/PAP-小灶-判分.png)　·　[错题本](previews/PAP-小灶-错题本.png)　·　[小灶使用说明](interactive/README.md)
 
 ## v2.0 讲义预览
 
@@ -21,6 +41,8 @@
 |         [正文讲解 · 运算符（第 7 页）](previews/review-07.png)          |                  [练习讲解 · 字符串与字典（第 49 页）](previews/review-49.png)                  |
 | :---------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: |
 | [![函数、方法与运算符](previews/review-07.png)](previews/review-07.png) | [![程序填空：统计英文单词出现的次数并查询词频](previews/review-49.png)](previews/review-49.png) |
+
+[下载旧版讲义 v1.1（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v1.1/PAP-Handouts-v1.1.pdf)
 
 ## 章节导航
 
@@ -45,11 +67,14 @@
 
 2025 年底，为了准备自己的 Python 期末考试，我零零散散地记了些笔记。后来帮同学复习，又把这些知识点理了理。2026 年 6 月，身边的同学苦 Python 复习无头绪久矣，我就更进一步，把之前的材料整理成了一份[讲义](archive/v1.1/PAP%20Handouts%20v1.1.pdf)，并组织了一次线下复习讲座。而如今，校园频道里的新同学们又撞上了和当初的我一样的问题，于是我便想着升级一下此前的讲义，修正一些小错误，弥补一些不足，因此就有了这一次的 PAP-2.0。
 
+在第一章的「厨师长练习」里，我请大家填完表格以后，打开 IDLE，把那几行代码逐行敲一遍，看看自己填得对不对。后来想想，既然代码和表格都在讲义里，何不干脆就在讲义里把这道题做了呢？于是又折腾了一番，便有了这次的「期末小灶」。
+
 ## 编辑与预览
 
-每章维护一份 Markdown 正文，由 LaTeX 生成 PDF。准备好[构建环境](template/README.md#环境)后，在仓库根目录运行以下命令。
+每章维护一份 Markdown 正文，讲义和小灶共用这份正文。在仓库根目录运行以下命令。编译讲义前请先准备好 [LaTeX 构建环境](template/README.md#环境)。
 
 ```powershell
+python -B interactive/build.py    # 生成期末小灶（HTML）
 python template/build.py --book   # 编译整本讲义
 python template/build.py --cover  # 单独编译封面
 ```
@@ -60,6 +85,8 @@ Windows 下双击章节目录中的 `preview.cmd` 即可实时预览。修改[�
 
 ## 勘误与反馈
 
-讲义免费分享，欢迎转给一起复习的同学。发现错误或有读不懂的地方，欢迎[提交 Issue](https://github.com/LLLeadstars/dhu-python-ac-plan/issues/new)，附上讲义版本、页码和相关原文，方便我定位。
+讲义和小灶均免费分享，欢迎转给一起复习的同学。样卷仅供复习参考，转发前请确认资料的分享范围。
+
+发现错误或有读不懂的地方，欢迎[提交 Issue](https://github.com/LLLeadstars/dhu-python-ac-plan/issues/new)，附上讲义版本、页码和相关原文，方便我定位。若是小灶的题目或评分有误，烦请一并附上题号和你的解法。
 
 祝大家期末顺利，考个自己满意的分数！

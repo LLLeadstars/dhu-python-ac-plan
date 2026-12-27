@@ -1,0 +1,182 @@
+/* 目录围绕章节组织。每行同时提供正文、同节练习和原版印刷页。 */
+.book-head{margin:5px 0 20px}.book-head h1{font-size:29px}
+.mobile-progress{display:none}
+.book-start{display:flex;align-items:center;gap:28px;padding:19px 25px;margin-bottom:19px;background:linear-gradient(115deg,#e6efff,#fafdff);border-color:#d4e2fc}
+.book-start>.row{gap:15px}.book-badge{width:49px;height:49px;display:grid;place-items:center;color:white;background:#1e5be5;border-radius:14px;flex:none}
+.book-start h3{font-size:19px;margin-top:2px}.book-start small{color:#43689d}
+.book-meter{display:grid;margin-left:auto;gap:5px;min-width:155px;font-size:13px;color:#476080}
+.book-meter progress{accent-color:var(--blue);width:155px;height:7px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#dce5f8}
+.book-meter progress::-webkit-progress-bar{background:#dce5f8}.book-meter progress::-webkit-progress-value{background:var(--blue);border-radius:8px}
+.book-columns{display:grid;grid-template-columns:312px minmax(0,1fr);gap:18px;align-items:start}
+.chapter-box{padding:18px 11px 13px;position:sticky;top:15px}
+.chapter-box>.row{padding:0 11px 11px}.chapter-box>.row small{font-size:12px}
+.btn.chapter-btn{justify-content:flex-start;min-height:48px;text-align:left;width:100%;padding:8px 12px;gap:11px;color:#34476a;font-size:14px;white-space:normal}
+.chapter-btn span{font:600 14px var(--mono);color:#627898}.chapter-btn b{font-weight:500}.chapter-btn small{margin-left:auto;font:12px var(--mono)}
+.chapter-btn[aria-pressed=true]{background:#e8f0ff;color:var(--blue)}
+.chapter-btn[aria-pressed=true] b{font-weight:700}.chapter-btn[aria-pressed=true] span{color:inherit}
+.contents{padding:20px 23px 13px}.toc-controls{margin-bottom:17px}
+.toc-controls h2{font-size:20px}.toc-controls h2 span{font:600 16px var(--mono);color:var(--blue);margin-right:6px}
+.toc-search{display:flex;gap:7px;color:#637c9d;align-items:center;border:1px solid #dce3ef;padding:0 11px;background:#f8faff;border-radius:9px}
+.toc-search:focus-within{outline:2px solid #7dacf9}.toc-search input{border:0;outline:0;width:171px;min-height:35px;font-size:13px;background:transparent;color:var(--ink)}
+.toc-empty{color:var(--muted);padding:32px 10px;text-align:center}
+.section-row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.section-main{flex:1;min-width:0;display:flex;align-items:baseline;gap:13px;text-align:left;padding:19px 3px;line-height:1.5}
+.section-id{font:600 15px var(--mono);color:var(--blue);min-width:47px}
+.section-main b{font-size:16px}.section-main small{font-size:12px}
+.section-main:hover{color:var(--blue)}.section-main .last,.section-main .done{display:inline-flex;margin-left:9px;gap:4px;color:#1454cf;align-items:center}
+.section-main .done{color:var(--green)}.activity-desc{display:block;margin-top:5px}
+.btn.activity-link{min-height:32px;font-size:13px;color:#30639d;background:#f1f6ff;padding:0 10px;gap:5px;font-weight:500}
+.btn.activity-link.original{color:#077961;background:#e4f8f1}.activity-link svg{width:15px}
+.btn.paper-page{font:13px var(--mono);width:51px}.reading-now .section-main b{color:#103fa8}
+/* 双栏阅读。正文和练习各自滚动，翻页按钮留在相同的位置。 */
+body[data-page=reader] .wrap{width:min(1330px,95%)}
+body[data-page=reader] #main{min-height:auto;padding-top:18px}
+.reader-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+.crumb{font-size:14px;color:#546c8c;margin-left:8px}.pane-tabs{display:none}
+.btn.done-btn{background:#dbf8ec;color:#057459}
+#read-progress{display:flex;align-items:center;gap:16px}
+.study-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:17px;height:calc(100dvh - 225px);min-height:515px}
+.study-grid.reading-only,.study-grid.has-optional[data-pane=text]{grid-template-columns:minmax(0,1fr);max-width:940px;margin-inline:auto}
+.study-grid.has-optional[data-pane=text] #practice-pane,.has-optional[data-pane=practice] .optional-open{display:none}
+@media(min-width:901px){
+  .reader-head:has(+ .reading-only),.reader-head:has(+ .has-optional[data-pane=text]){max-width:940px;margin-inline:auto}
+  .reader-head .return-actions{min-width:0}.reader-head .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reader-head .btn,.reader-head .progress-actions{flex:none}
+  .study-grid:is(.reading-only,.has-optional[data-pane=text]) .reader-text{padding:26px 44px;font-size:16px;line-height:1.98}
+}
+@media(max-width:900px){.btn.optional-open{display:none}}
+.page-panel{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.pane-heading{background:#fbfcff;min-height:53px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.pane-heading>span{color:#1553c4;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650}
+#practice-pane .pane-heading>span{color:#057560}#practice-pane .pane-heading{background:#fbfefd}
+.reader-text,.read-practice{overflow:auto;min-width:0;min-height:0;flex:1;scrollbar-color:#cdd9ea transparent;scrollbar-width:thin;scroll-padding:13px;outline-offset:-3px}
+.reader-text{padding:22px 27px 25px;color:#243450;line-height:1.92;overflow-wrap:anywhere}
+.reader-text h1{font-size:25px;color:#122347;margin:0 0 19px}.reader-text h1 span{color:var(--blue);font:600 .9em var(--mono);margin-right:5px}
+.reader-text h3,.reader-text h4{display:block;margin:24px 0 10px;color:#102c5a;font-size:19px;line-height:1.55}
+.reader-text h4{font-size:16px;margin:19px 0 7px}
+.reader-text strong{color:#112345}
+.reader-text p,.reader-text ol,.reader-text ul{margin:11px 0}.reader-text :is(ol,ul){padding-left:25px}.reader-text li+li{margin-top:6px}
+.reader-text blockquote{border-left:3px solid #6e9deb;color:#2f507d;background:#f0f5ff;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;font-size:14px}
+.reader-text blockquote.aside{font-family:"Source Han Serif SC","Songti SC",STSong,SimSun,serif;font-size:15px;color:#395179;background:#f3f6fc;border-left-color:#91a7cb}
+.reader-text blockquote.exam{border-left-color:#eda330;color:#744a17;background:#fff7df}.reader-text blockquote.exam strong{color:#85470a}
+.reader-text :is(blockquote,[data-activity])>:first-child{margin-top:0}.reader-text :is(blockquote,[data-activity])>:last-child{margin-bottom:0}
+.reader-text :not(pre)>code{font: .93em/1.6 var(--mono);background:#eef3fc;border-radius:5px;color:#214c99;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.reader-text pre.source{white-space:pre;overflow:auto;max-width:100%;padding:14px 16px;background:#f6f8fc;border:1px solid var(--line);font:14px/1.85 var(--mono);margin:14px 0;border-radius:10px;tab-size:4}
+.reader-text .comment{color:#617398}.reader-text .number{color:#b44415}
+.table-scroll{margin:15px 0;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.table-scroll table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+.table-scroll th,.table-scroll td{text-align:left;padding:9px 12px;white-space:normal;min-width:5em;overflow-wrap:normal;vertical-align:top}
+.table-scroll th{background:#eef4fc;color:#294363}.table-scroll td{border-top:1px solid var(--line)}
+.table-scroll tr:nth-child(even){background:#f9fbfe}.table-scroll td>code{white-space:nowrap}
+.reader-figures{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+.reader-figures figure{margin:0 auto;text-align:center;max-width:100%}.reader-figures img{max-width:100%;height:auto;display:block;margin:auto}.reader-figures figcaption{font-size:13px;color:var(--muted)}
+.reader-analysis,.read-solution{background:#f6f8fd;border-radius:10px;padding:12px 15px;color:#253857;margin:15px 0}
+.reader-analysis summary,.read-solution summary{color:#1f4f9f;font-size:14px;font-weight:600}
+.reader-text [data-activity]{border:1px solid #bfe7dc;padding:16px 18px;margin:20px 0;border-radius:13px;background:#f5fcf9}
+.reader-text [data-activity] h4{color:#0d694d}.reader-text [data-activity] pre.source{background:white}
+.read-bottom{margin-top:23px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* 小测、代码和厨师长填表 */
+.read-practice{padding:22px 24px 28px;overflow-wrap:anywhere}
+.read-practice h2{font-size:22px}.activity-prompt,#chef-inline>p{margin:9px 0 15px;color:#374a6b;line-height:1.82}
+.reading-editor .python{min-height:75px;height:calc(28px + var(--lines)*25px)}
+.edit-note{margin-bottom:5px;gap:4px}.edit-note .row{gap:2px}
+.read-options{display:grid;gap:8px;margin:15px 0 12px}.read-options.short{grid-template-columns:1fr 1fr}
+.btn.read-option{border:1px solid var(--line);justify-content:flex-start;padding:9px 12px;font-size:14px;line-height:1.55;text-align:left;color:#213352;white-space:normal;font-weight:500;min-width:0;gap:10px}
+.read-option b{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:6px;background:#eff3fa;color:#4e6689;font:600 14px var(--mono)}
+.read-option.selected{background:#edf4ff;border-color:#6796fb}.read-option.selected b{color:white;background:var(--blue)}
+.read-option.right{background:#edfbf5;border-color:#5fc99f}.read-option.right b{background:#087557;color:white}
+.read-option.missed{background:#fff4ec;border-color:#eb9869}.read-option.missed b{background:#b44415;color:white}
+.check-quiz .btn{min-height:35px}.check-quiz .btn:disabled{opacity:.65}
+.quiz-feedback{background:#ebfaf3;color:#105a45;padding:12px 15px;margin-top:14px;font-size:14px;line-height:1.75;border-radius:11px}
+.quiz-feedback strong{display:flex;align-items:center;gap:5px}.quiz-feedback p{margin-top:4px}
+.quiz-feedback.incorrect{background:#fff6e9;color:#894417}
+.read-input{font-size:13px;color:#526482;margin:13px 0}.read-input summary{width:max-content;max-width:100%;color:#395d95}
+.read-input label{display:block;margin:9px 0}.read-input .stdin{min-height:40px;padding:7px 11px;margin-top:5px}
+.read-commands{gap:12px;margin-top:14px}.read-commands small{font:12px var(--mono)}
+.read-practice .console{padding-top:14px;margin-top:16px}.read-practice #engine-out{margin:8px 0}.read-practice #work>p{margin:14px 0}
+.read-solution{margin:18px 0 0}.read-solution .code:not(.kind){font-size:14px;background:white}
+.read-solution[open]{border:1px solid #dfe7f6;background:#f6f9ff}
+.answer-note{font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+.answer-note p,.answer-note h4,.answer-note ol,.runnable,.read-solution>.row{margin-top:12px}
+.answer-note ol{padding-left:21px}.answer-note li+li{margin-top:5px}
+.answer-note :not(pre)>code{color:#174a95;background:#e9f0fe;border-radius:4px;padding:1px 4px}
+.answer-note pre{white-space:pre;overflow:auto;max-height:42vh;background:white;border:1px solid var(--line);margin:13px 0 0;padding:11px 12px;border-radius:9px;font-size:14px}
+.answer-note .table-scroll{background:white}.answer-note .table-scroll :is(td,th){min-width:4em}
+.runnable h4{font-size:13px;color:#415e83}.edit-note [data-act=nextblank]{color:var(--blue)}
+.study-grid.chef-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.chef-instruction{gap:13px}.chef-instruction .sticker{width:64px;height:64px}.chef-instruction h2{font-size:20px}
+.chef-grid:not(.enlarged) .chef-table :is(th,td){font-size:14px;padding:6px 4px}
+.chef-grid .chef-table input{padding:3px 1px}
+.chef-grid .chef-table th code{white-space:pre-wrap;overflow-wrap:anywhere}
+.chef-grid .chef-table thead th:first-child{white-space:normal}
+.chef-grid .chef-controls{gap:5px}.chef-grid .chef-controls .btn{padding-inline:9px}
+.chef-grid .chef-summary{margin-top:12px;padding:14px;gap:12px}
+@media(min-width:901px){
+ .study-grid.chef-grid.enlarged{grid-template-columns:100%}.chef-grid.enlarged #text-pane{display:none}
+}
+@media(min-width:901px) and (max-height:830px){
+ body[data-page=reader] #main{padding-top:12px}.reader-head{margin-bottom:12px}.study-grid{height:calc(100dvh - 187px)}
+ body[data-page=reader] #footer{padding-block:14px}
+}
+@media(max-width:1100px){
+ .reader-text,.read-practice{padding:18px}.reader-text h1{font-size:23px}.completed-total{display:none}
+ .book-columns{grid-template-columns:277px minmax(0,1fr);gap:13px}
+ .contents{padding:18px 16px 9px}.section-row{gap:4px}.section-id{min-width:42px}.section-main{gap:6px}
+ .section-main b{font-size:15px}.btn.paper-page{display:none}.btn.chapter-btn{gap:7px}.chapter-btn small{font-size:11px}
+ .toc-search input{width:143px}.study-grid{gap:12px}
+ .chef-grid:not(.enlarged) .chef-table :is(th,td){font-size:13px;padding:5px 3px}
+}
+@media(max-width:900px){
+ body[data-page=reader] #main{padding-top:11px}
+ .reader-head{flex-wrap:wrap;gap:8px;margin-bottom:8px}.reader-head .btn{font-size:13px;min-height:34px;padding-inline:9px}
+ .reader-head .row{gap:6px}.pane-tabs{display:flex;border-radius:11px;padding:3px;background:#e6edf9;gap:3px;width:100%}
+ .pane-tab{flex:1;color:#597091}.pane-tab[aria-pressed=true]{color:var(--blue);background:white;box-shadow:var(--shadow)}
+ .study-grid,.study-grid.chef-grid{grid-template-columns:100%;height:calc(100dvh - 218px);min-height:440px}
+ .study-grid[data-pane=practice] #text-pane,.study-grid[data-pane=text] #practice-pane,.btn.link[data-act=expandchef]{display:none}
+ .pane-heading{min-height:43px;padding:6px 15px}.pane-heading>span{font-size:13px}
+ .book-start{gap:15px;padding:16px 19px}.book-meter,.book-meter progress{min-width:99px;width:110px}
+ .contents .toc-controls{gap:10px}.toc-search{width:100%}.toc-search input{flex:1}
+ .book-columns{grid-template-columns:245px minmax(0,1fr)}
+ .chapter-btn b{font-size:13px}.btn.chapter-btn{padding:8px}.section-main .last,.section-main .done{display:flex;margin:2px 0 0}
+}
+@media(max-width:800px){
+ .book-columns{grid-template-columns:100%}.chapter-box{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:12px}
+ .chapter-box>.row{grid-column:1/-1;padding:0 5px 6px}
+ .chapter-box small{display:none}.chapter-box .mobile-progress{display:inline}.btn.chapter-btn{min-height:42px}
+ .section-main .last,.section-main .done{display:inline-flex;margin-left:7px}.btn.paper-page{display:flex}
+ .book-meter,.crumb{display:none}.book-start>.row{flex:1}
+}
+@media(max-width:640px){
+ .book-head{margin:4px 0 13px;gap:10px}.book-head h1{font-size:24px}.book-head .btn{font-size:13px;min-height:34px;padding:0 11px}
+ .book-start{padding:13px;gap:9px;margin-bottom:12px;flex-wrap:wrap}.book-start h3{font-size:16px}.book-start>.row{min-width:145px}
+ .book-badge{display:none}.book-start .btn{font-size:13px;padding:0 10px}
+ .chapter-box{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:10px}
+ .btn.chapter-btn{min-height:36px;gap:6px;align-items:baseline;padding:6px 5px}.chapter-btn span{font-size:12px}
+ .chapter-box h3,.toc-controls h2{font-size:16px}.section-main{padding:13px 0}.section-main b{font-size:14px}
+ .section-id{font-size:13px;min-width:33px}.btn.activity-link{min-height:31px;font-size:12px;padding-inline:7px}
+ .section-row{gap:6px}.contents{padding:14px}.activity-link svg,.section-row .btn.tiny,.btn.paper-page{display:none}
+ .reader-head .btn{font-size:12px;gap:3px;min-height:32px;padding-inline:7px}.reader-head .btn svg{width:15px}
+ .reader-head:has(.return-actions>.soft) .return-actions{width:100%;justify-content:space-between}
+ .reader-head .progress-actions{margin-left:auto}.progress-actions .btn.ghost svg{display:none}
+ .reader-text,.read-practice{padding:16px;font-size:14px}.reader-text h1,.read-practice h2{font-size:20px}
+ .reader-text blockquote.aside{font-size:14px}.reader-text blockquote{padding:11px 13px}
+ .reader-text pre.source{font-size:13px;padding:12px 11px}.reader-text [data-activity]{padding:12px}
+ .table-scroll table{font-size:13px}.table-scroll th,.table-scroll td{padding:7px 8px}
+ .reading-editor .python,.reading-editor .lines{font-size:14px;line-height:23px}.reading-editor .python{height:calc(26px + var(--lines)*23px)}
+ .btn.read-option{padding:8px 9px;font-size:13px;gap:7px}.read-commands small{display:none}.edit-note small{font-size:12px}
+ .chef-grid:not(.enlarged) .chef-table :is(th,td){font-size:12px;padding:5px 2px}
+ .chef-grid .chef-controls .btn{font-size:12px;padding:0 6px;gap:3px;min-height:33px}
+ .chef-grid .chef-summary h3{font-size:15px}.chef-grid .chef-summary .sticker{width:45px;height:45px}
+}
+@media(max-width:380px){
+ .reader-head,.reader-head .row{gap:3px}.reader-head .btn{padding-inline:5px}
+ .reader-head .progress-actions svg{display:none}
+ .reader-text,.read-practice{padding:12px}
+ .chapter-btn b{font-size:12px}.chapter-box{padding:8px}.btn.chapter-btn{gap:3px}
+ .btn.read-option{padding:7px 5px}
+ .edit-note:has([data-act=nextblank]) small{font-size:0}.edit-note:has([data-act=nextblank]) small:before{content:'我的代码';font-size:12px}
+}
+@media(max-height:690px){
+ .study-grid,.study-grid.chef-grid{min-height:330px}
+}

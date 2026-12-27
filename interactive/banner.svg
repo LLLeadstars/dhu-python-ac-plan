@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" fill="none" aria-hidden="true" class="chef">
+ <defs>
+  <path id="star" d="M0-12Q1-2 11 0 1 2 0 12-2 2-11 0-2-2 0-12Z"/>
+  <path id="dash" d="M-7 0H7M0-7V7"/>
+ </defs>
+ <path fill="#fff" fill-opacity=".07" d="M46 190 243 0h100L146 190zm142 0L385 0h38L226 190zm227 0L560 45v145Z"/>
+ <path stroke="#90caff" stroke-width="1.6" stroke-dasharray="4 8" stroke-linecap="round" d="M0 159C200 188 253-45 477 29q30 11 11 49c-9 18-45 15-31-8s62-27 119-16"/>
+ <g fill="#ffdf62">
+  <use href="#star" x="111" y="120"/><use href="#star" x="428" y="100"/>
+  <use href="#star" x="250" y="32"/><use href="#star" x="514" y="145"/>
+ </g>
+ <g stroke="#b3e3ff" stroke-width="3" stroke-linecap="round">
+  <use href="#dash" x="103" y="42"/><use href="#dash" x="231" y="148"/><use href="#dash" x="443" y="149"/>
+  <path d="M69 137h14m9 0h1M18 52h15m9 0h3M471 108h17"/>
+ </g>
+ <g stroke="#91c9ff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round">
+  <path transform="rotate(13 500 76)" d="m483 62-14 13 14 12m32-25 14 13-14 12m-20 7 9-40"/>
+  <path transform="rotate(-10 53 84)" d="M47 65c-14 0-1 19-15 19 14 0 1 19 15 19m14-38c14 0 1 19 15 19-14 0-1 19-15 19"/>
+ </g>
+ <g transform="rotate(-7 181 78)">
+   <path d="M136 43h77q20 0 20 20v19q0 11-8 16l7 16-23-11h-73q-20 0-20-20V63q0-20 20-20Z" fill="#fff"/>
+   <text x="174" y="69" fill="#0d368c" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="750" text-anchor="middle">Pig Always</text>
+   <text x="174" y="90" fill="#0d368c" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="800" text-anchor="middle">Pass!</text>
+ </g>
+ <ellipse cx="330" cy="171" rx="83" ry="9" fill="#133aad" fill-opacity=".55"/>
+ <image class="pig" x="241" y="-1" width="184" height="184" href="data:image/png;base64,@@PIG@@"/>
+ <path d="M254 56l-10-6m16-4-5-10m12 4-1-6" stroke="#fff5af" stroke-linecap="round" stroke-width="3.5"/>
+</svg>

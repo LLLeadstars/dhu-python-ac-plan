@@ -1,0 +1,87 @@
+.pap-tk-window {
+  width: 380px;
+  max-width: 100%;
+  margin: 12px auto;
+  border: 1px solid #c8d6ea;
+  border-radius: 12px;
+  background: #fff;
+  color: #1a2e4e;
+  overflow: hidden;
+  box-shadow: 0 5px 16px #1028560b;
+  font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pap-tk-window * { box-sizing: border-box; }
+.pap-tk-window[aria-busy="true"] .pap-tk-body { pointer-events: none; }
+.pap-tk-title {
+  padding: 9px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 650;
+  border-bottom: 1px solid #dfe8f6;
+  background: #f1f6fe;
+}
+.pap-tk-body, .pap-tk-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+}
+.pap-tk-body { padding: 14px 14px 18px; overflow: auto; }
+.pap-tk-grid { display: grid; justify-items: center; justify-content: center; }
+.pap-tk-row { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.pap-tk-bordered { border: 1px solid #dfebf7; padding: 8px; border-radius: 7px; }
+.pap-tk-label, .pap-tk-caption { white-space: pre-wrap; max-width: 100%; }
+.pap-tk-label:not(:empty) { padding: 2px 0; }
+.pap-tk-choice {
+  display: flex;
+  gap: 7px;
+  cursor: pointer;
+  align-items: center;
+  min-height: 28px;
+}
+.pap-tk-window .pap-tk-toggle {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  accent-color: #1550de;
+  cursor: pointer;
+}
+.pap-tk-window .pap-tk-entry, .pap-tk-window .pap-tk-list {
+  border: 1px solid #afc2de;
+  color: #1c3157;
+  background: #fff;
+  padding: 5px 8px;
+  max-width: 100%;
+  border-radius: 6px;
+  font: inherit;
+  min-height: 34px;
+}
+.pap-tk-window .pap-tk-entry { font-size: 16px; }
+.pap-tk-window .pap-tk-list { min-width: min(200px, 100%); height: auto; }
+.pap-tk-window .pap-tk-button {
+  background: #1759d9;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 16px;
+  min-height: 34px;
+  margin: 2px 0;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.pap-tk-window .pap-tk-button:enabled:hover { background-color: #083fa9; }
+.pap-tk-window :disabled { opacity: .5; cursor: default; }
+.pap-tk-window :focus-visible { outline: 2px solid #4586f9; outline-offset: 1px; }
+.pap-tk-notice:not(:empty), .pap-tk-empty {
+  padding: 8px 12px;
+  background: #f4f7ff;
+  color: #38516f;
+  font-size: 13px;
+  white-space: pre-wrap;
+}

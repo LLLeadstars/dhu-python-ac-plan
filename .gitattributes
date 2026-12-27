@@ -1,0 +1,6 @@
+# 保留单文件网页的原始换行，确保在 Windows 上检出后与 Release 附件逐字节一致。
+archive/v2.1/PAP-Kitchen-v2.1.html -text
+previews/PAP-小灶.html -text
+
+# 构建时按字节嵌入这些转录件，保留原有 CRLF。
+interactive/materials/*.html -text whitespace=cr-at-eol
