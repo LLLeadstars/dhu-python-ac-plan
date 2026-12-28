@@ -8,7 +8,9 @@
 ![Python 3.9](https://img.shields.io/badge/Python-3.9-3776AB?logo=python&logoColor=white)
 [![PAP v2.1](https://img.shields.io/badge/Release-v2.1-21855B)](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/tag/v2.1)
 
-**[下载期末小灶（HTML）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.1/PAP-Kitchen-v2.1.html)**　·　**[下载 v2.0 讲义（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.0/PAP-Handouts-v2.0.pdf)**　·　[在线阅读](archive/v2.0/PAP-Handouts-v2.0.pdf)　·　[历史版本](https://github.com/LLLeadstars/dhu-python-ac-plan/releases)　·　[反馈问题](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)
+**[在线使用期末小灶](https://llleadstars.github.io/dhu-python-ac-plan/)**　·　**[下载离线版（HTML）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.1/PAP-Kitchen-v2.1.html)**
+
+**[下载 v2.0 讲义（PDF）](https://github.com/LLLeadstars/dhu-python-ac-plan/releases/download/v2.0/PAP-Handouts-v2.0.pdf)**　·　[在线阅读讲义](archive/v2.0/PAP-Handouts-v2.0.pdf)　·　[历史版本](https://github.com/LLLeadstars/dhu-python-ac-plan/releases)　·　[反馈问题](https://github.com/LLLeadstars/dhu-python-ac-plan/issues)
 
 **免费共享，源码公开，禁止商用。** [版权与使用声明](LICENSE.md)
 
@@ -30,7 +32,9 @@
 
 大家可以挑几道题来做，也可以按样卷的要求，花 90 分钟完整地做一套。单选题 20 分，程序填空题 45 分，综合编程题 35 分。交卷后可以查看答案与解析，做错的题目会收录到错题本里。平时练习，程序填空题可以逐空查看提示，文件读写题也分别给出了网页练习和上机时的写法。解法有很多，网页里的测试用例有限，评分仅供参考。
 
-**使用方法**　下载上方的 HTML 文件，用电脑上的 Edge 或 Chrome 浏览器打开即可，无需联网或另行安装 Python。想在纸上做笔记的同学，仍可单独下载讲义。
+**使用方法**　手机和电脑都可以[在线使用期末小灶](https://llleadstars.github.io/dhu-python-ac-plan/)。用 iPhone 的同学，直接用 Safari 打开这个链接就好。
+
+想在电脑上离线复习，可以下载上方的 HTML 文件，用 Edge 或 Chrome 打开，无需联网或另行安装 Python。在线版和离线版的学习进度分别保存在本地，不会自动同步。想在纸上做笔记的同学，仍可单独下载讲义。
 
 [模拟机考](previews/PAP-小灶-机考.png)　·　[编程题评测](previews/PAP-小灶-判分.png)　·　[错题本](previews/PAP-小灶-错题本.png)　·　[小灶使用说明](interactive/README.md)
 
